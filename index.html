@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Shubham Kumar: ICPC Regionalist 2026, CodeChef 2-Star, and open-source contributor with merged PRs in Kubernetes, OpenTelemetry, WasmEdge and ArduPilot.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1020'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f0a83a' font-family='serif'%3ESK%3C/text%3E%3C/svg%3E">
+<title>Shubham Kumar</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap">
+<style>
+/* Layout: one long night-ink scroll; Devanagari eyebrows mark sections; open source is the centrepiece. Single dark look by choice. */
+:root {
+  --ink: #0c1020;
+  --ink-2: #131932;
+  --line: #263052;
+  --paper: #ece6d6;
+  --muted: #9aa0b8;
+  --saffron: #f0a83a;
+  --saffron-soft: rgba(240,168,58,.14);
+  --merged: #9d7cf2;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --deva: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+body {
+  background: var(--ink); color: var(--paper); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  background-image: radial-gradient(1200px 600px at 85% -10%, #1d2550 0%, transparent 60%), radial-gradient(900px 500px at -10% 30%, #161c3d 0%, transparent 60%);
+  background-attachment: fixed;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink); }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--saffron); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+/* nav */
+nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(12,16,32,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.mark { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.mark span.glyph { font-family: var(--deva); font-size: 20px; color: var(--saffron); letter-spacing: 0; line-height: 1; }
+nav.top ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+nav.top ul a { text-decoration: none; color: var(--muted); }
+nav.top ul a:hover { color: var(--paper); }
+@media (max-width: 760px) { nav.top ul { display: none; } }
+
+/* hero */
+.hero { padding-block: 72px 40px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.eyebrow b { color: var(--saffron); font-weight: 500; }
+h1 { font-family: var(--display); font-weight: 300; font-size: clamp(56px, 11vw, 148px); line-height: .92; letter-spacing: -.03em; margin: 22px 0 0; font-variation-settings: "opsz" 144; }
+h1 em { font-style: italic; font-weight: 500; color: var(--saffron); }
+.hero .lede { max-width: 60ch; font-size: clamp(17px, 2vw, 20px); color: #cfc9bb; margin: 28px 0 0; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-family: var(--mono); font-size: 13px; text-decoration: none; border: 1px solid var(--line); transition: border-color .2s, background .2s; }
+.btn.solid { background: var(--saffron); color: var(--ink); border-color: var(--saffron); font-weight: 500; }
+.btn:hover { border-color: var(--saffron); }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 56px; }
+.stat { background: var(--ink-2); padding: 22px 20px; }
+.stat .n { font-family: var(--display); font-size: clamp(34px, 4.6vw, 48px); line-height: 1; font-variant-numeric: tabular-nums; }
+.stat .n small { font-size: .45em; color: var(--saffron); margin-left: 2px; }
+.stat .l { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+/* marquee of orgs */
+.marquee { border-block: 1px solid var(--line); overflow: hidden; margin-top: 56px; padding-block: 14px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee .track { display: flex; gap: 40px; width: max-content; animation: slide 60s linear infinite; font-family: var(--display); font-size: 22px; font-style: italic; color: var(--muted); white-space: nowrap; }
+.marquee .track span::after { content: "✦"; font-style: normal; font-size: 12px; color: var(--saffron); margin-left: 40px; vertical-align: middle; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* sections */
+section.block { padding-block: 88px 24px; scroll-margin-top: 60px; }
+.sec-head { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: end; margin-bottom: 40px; }
+.sec-head .deva { font-family: var(--deva); font-size: clamp(44px, 7vw, 76px); color: var(--saffron); line-height: 1; grid-row: span 2; }
+.sec-head > * { min-width: 0; }
+@media (max-width: 600px) { .sec-head { grid-template-columns: 1fr; } .sec-head .deva { grid-row: auto; } }
+.sec-head .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+h2 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; margin: 0; letter-spacing: -.015em; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.2; margin: 0; text-wrap: balance; }
+.prose { max-width: 64ch; color: #d6d0c2; }
+.prose p { margin: 0 0 14px; }
+
+/* about */
+.about-grid { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 48px; }
+.edu { border: 1px solid var(--line); border-radius: 14px; padding: 24px; background: var(--ink-2); align-self: start; }
+.edu .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--saffron); }
+.edu h3 { margin-top: 10px; }
+.edu dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 18px 0 0; font-size: 14.5px; }
+.edu dt { color: var(--muted); font-family: var(--mono); font-size: 12px; padding-top: 2px; }
+.edu dd { margin: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+/* featured PRs */
+.pr-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+@media (max-width: 960px) { .pr-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 620px) { .pr-grid { grid-template-columns: 1fr; } }
+.pr { display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, var(--ink-2), rgba(19,25,50,.4)); text-decoration: none; transition: transform .25s, border-color .25s; min-width: 0; }
+.pr:hover { transform: translateY(-3px); border-color: var(--saffron); }
+.pr .org { display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.pr .org .fdn { color: var(--saffron); letter-spacing: .1em; text-transform: uppercase; }
+.pr h3 { font-size: 19px; }
+.pr p { margin: 0; font-size: 14.5px; color: #c9c3b5; }
+.pr .meta { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding-top: 10px; border-top: 1px dashed var(--line); }
+.pill-merged { color: var(--merged); }
+.add { color: #7fd49a; } .del { color: #ef8b8b; }
+
+/* full log */
+.log-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin: 64px 0 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--mono); font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--saffron-soft); color: var(--saffron); border-color: var(--saffron); }
+.log { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.log a { display: grid; grid-template-columns: 96px minmax(0,220px) minmax(0,1fr) auto; gap: 16px; align-items: baseline; padding: 13px 18px; text-decoration: none; border-top: 1px solid var(--line); font-size: 14.5px; }
+.log a:first-child { border-top: 0; }
+.log a:hover { background: var(--ink-2); }
+.log .d { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.log .r { font-family: var(--mono); font-size: 12px; color: var(--saffron); overflow-wrap: anywhere; }
+.log .t { min-width: 0; }
+.log .n { font-family: var(--mono); font-size: 12px; color: var(--merged); }
+@media (max-width: 720px) { .log a { grid-template-columns: 1fr auto; gap: 2px 12px; } .log .d { grid-column: 1; } .log .n { grid-column: 2; grid-row: 1; } .log .r, .log .t { grid-column: 1 / -1; } }
+.note { font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+
+/* projects */
+.proj { display: grid; grid-template-columns: 70px minmax(0,1fr) minmax(0, 260px); gap: 24px; padding-block: 28px; border-top: 1px solid var(--line); }
+.proj:last-child { border-bottom: 1px solid var(--line); }
+.proj .idx { font-family: var(--display); font-size: 40px; font-style: italic; color: var(--saffron); line-height: 1; }
+.proj ul { margin: 10px 0 0; padding-left: 18px; color: #d0cabc; font-size: 15px; }
+.proj ul li { margin-bottom: 4px; }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; }
+.stack .plink { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--saffron); color: var(--saffron); text-decoration: none; }
+.stack .plink:hover { background: var(--saffron-soft); }
+.stack span { font-family: var(--mono); font-size: 11.5px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); }
+@media (max-width: 760px) { .proj { grid-template-columns: 1fr; gap: 10px; } }
+
+/* achievements */
+.ach { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+.ach article { padding: 24px; border-radius: 14px; border: 1px solid var(--line); background: var(--ink-2); }
+.ach .big { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--saffron); }
+.ach h3 { margin-top: 14px; }
+.ach p { margin: 8px 0 0; font-size: 14.5px; color: #c9c3b5; }
+@media (max-width: 860px) { .ach { grid-template-columns: 1fr; } }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px 32px; }
+.skills h4 { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--saffron); margin: 0 0 10px; font-weight: 500; }
+.skills p { margin: 0; font-size: 16px; }
+@media (max-width: 760px) { .skills { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 460px) { .skills { grid-template-columns: 1fr; } }
+
+/* contact */
+.contact { padding-block: 96px 56px; }
+.contact h2 { font-size: clamp(40px, 7vw, 84px); font-weight: 300; line-height: 1; }
+.contact h2 em { color: var(--saffron); font-weight: 500; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+footer { border-top: 1px solid var(--line); padding-block: 22px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.todo { border-bottom: 1px dashed var(--saffron); }
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<nav class="top">
+  <div class="wrap">
+    <a class="mark" href="#top"><span class="glyph">शु</span>Shubham Kumar</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#open-source">Open source</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow"><span><b>●</b> Open to internships</span><span>B.Tech CSE · 2025–2029</span><span>Ghaziabad, India</span></div>
+    <h1>Shubham<br><em>Kumar</em></h1>
+    <p class="lede">I write code that ships upstream. ICPC Regionalist, CodeChef 2-Star, and an open-source contributor with merged pull requests in Kubernetes Headlamp, OpenTelemetry, WasmEdge, ArduPilot, Node-RED and more.</p>
+    <div class="cta">
+      <a class="btn solid" href="#open-source">See my merged PRs ↓</a>
+      <a class="btn" href="https://github.com/shubhamrai9122-creator" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="stats" aria-label="Highlights">
+      <div class="stat"><div class="n" id="stat-prs">35</div><div class="l">pull requests merged into open-source projects</div></div>
+      <div class="stat"><div class="n" id="stat-orgs">19</div><div class="l">organizations contributed to, across CNCF, Linux Foundation and GSoC orgs</div></div>
+      <div class="stat"><div class="n">500<small>+</small></div><div class="l">problems solved on CodeChef, Codeforces, LeetCode and CSES</div></div>
+      <div class="stat"><div class="n">1400</div><div class="l">max CodeChef rating (2-Star)</div></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+</header>
+
+<main>
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head"><div class="deva">परिचय</div><div class="kicker">About</div><h2>A competitive programmer who reads other people's code for fun.</h2></div>
+    <div class="about-grid">
+      <div class="prose">
+        <p>I'm a second-year Computer Science student at Hi-Tech Institute of Technology, Ghaziabad, studying through Mirai School of Technology. My base is data structures and algorithms. I practise every week on CodeChef, Codeforces, LeetCode and CSES, and in 2026 my team HariAnanta qualified for the ICPC Kanpur Regional.</p>
+        <p>I spend most of my time in large open-source codebases. I reproduce bugs, trace them to the cause, and send small, well-tested fixes upstream. My merged work ranges from Kubernetes dashboards and OpenTelemetry instrumentation to the LLVM backend of a WebAssembly runtime and the GPS driver of a drone autopilot.</p>
+        <p>I also build full-stack web apps with React, Node.js, Express and MongoDB. I'm looking for internships in backend, full-stack or AI/LLM engineering.</p>
+      </div>
+      <aside class="edu">
+        <div class="tag">Education</div>
+        <h3>B.Tech, Computer Science and Engineering</h3>
+        <dl>
+          <dt>College</dt><dd>Hi-Tech Institute of Technology, Ghaziabad (Mirai School of Technology)</dd>
+          <dt>Years</dt><dd>2025 – 2029</dd>
+          <dt>CGPA</dt><dd>7.16 / 10</dd>
+          <dt>Club</dt><dd>Kaizen Tech Coding Club</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="open-source">
+  <div class="wrap">
+    <div class="sec-head"><div class="deva">योगदान</div><div class="kicker">Open source</div><h2>Merged upstream in GSoC and LFX organizations.</h2></div>
+    <div class="pr-grid">
+      <a class="pr" href="https://github.com/kubernetes-sigs/headlamp/pull/7869" target="_blank" rel="noopener">
+        <div class="org"><span>kubernetes-sigs/headlamp</span><span class="fdn">CNCF</span></div>
+        <h3>Read OIDC client ID and secret from files</h3>
+        <p>Backend config support so Headlamp can load OIDC credentials from mounted files instead of passing them as plain values.</p>
+        <div class="meta"><span class="pill-merged">● merged</span><span class="add">+2,559</span><span class="del">−5</span><span>55 files</span></div>
+      </a>
+      <a class="pr" href="https://github.com/kubernetes-sigs/headlamp/pull/8090" target="_blank" rel="noopener">
+        <div class="org"><span>kubernetes-sigs/headlamp</span><span class="fdn">CNCF</span></div>
+        <h3>Multi-cluster links for routes and pod volumes</h3>
+        <p>Route backend and pod volume links now open in the resource's own cluster, fixing broken navigation in multi-cluster setups.</p>
+        <div class="meta"><span class="pill-merged">● merged</span><span class="add">+151</span><span class="del">−12</span><span>7 files</span></div>
+      </a>
+      <a class="pr" href="https://github.com/WasmEdge/WasmEdge/pull/5543" target="_blank" rel="noopener">
+        <div class="org"><span>WasmEdge/WasmEdge</span><span class="fdn">CNCF</span></div>
+        <h3>Keep out-of-bounds traps on atomic RMW</h3>
+        <p>An LLVM backend fix: atomic read-modify-write ops are marked volatile, so the optimizer can't drop the out-of-bounds trap.</p>
+        <div class="meta"><span class="pill-merged">● merged</span><span class="add">+99</span><span class="del">−0</span><span>C++ · LLVM</span></div>
+      </a>
+      <a class="pr" href="https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/1468" target="_blank" rel="noopener">
+        <div class="org"><span>open-telemetry/go-compile-instrumentation</span><span class="fdn">CNCF</span></div>
+        <h3>Aggregate shutdown errors across providers</h3>
+        <p>Runtime shutdown now collects errors from every telemetry provider instead of losing all but one.</p>
+        <div class="meta"><span class="pill-merged">● merged</span><span class="add">+37</span><span class="del">−5</span><span>Go</span></div>
+      </a>
+      <a class="pr" href="https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/51903" target="_blank" rel="noopener">
+        <div class="org"><span>open-telemetry/collector-contrib</span><span class="fdn">CNCF</span></div>
+        <h3>Propagate context into Azure Data Explorer ingestion</h3>
+        <p>The exporter now passes the request context through to ingestion, so cancellations and timeouts are respected.</p>
+        <div class="meta"><span class="pill-merged">● merged</span><span class="add">+56</span><span class="del">−8</span><span>Go</span></div>
+      </a>
+      <a class="pr" href="https://github.com/ArduPilot/ardupilot/pull/34901" target="_blank" rel="noopener">
+        <div class="org"><span>ArduPilot/ardupilot</span><span class="fdn">GSoC org</span></div>
+        <h3>Keep the sign of NMEA values between −1 and 0</h3>
+        <p>A GPS parsing fix in the autopilot used on real drones: values like −0.5 were losing their minus sign.</p>
+        <div class="meta"><span class="pill-merged">● merged</span><span class="add">+9</span><span class="del">−1</span><span>C++ · embedded</span></div>
+      </a>
+      <a class="pr" href="https://github.com/node-red/node-red/pull/5993" target="_blank" rel="noopener">
+        <div class="org"><span>node-red/node-red</span><span class="fdn">OpenJS</span></div>
+        <h3>Support node:-prefixed core modules</h3>
+        <p>parseModuleName now understands imports like node:fs, which modern Node.js code uses.</p>
+        <div class="meta"><span class="pill-merged">● merged</span><span class="add">+18</span><span class="del">−9</span><span>JavaScript</span></div>
+      </a>
+      <a class="pr" href="https://github.com/AcademySoftwareFoundation/MaterialX/pull/3109" target="_blank" rel="noopener">
+        <div class="org"><span>AcademySoftwareFoundation/MaterialX</span><span class="fdn">ASWF</span></div>
+        <h3>Correct object-space view direction in shaders</h3>
+        <p>Hardware shading now uses the world inverse matrix, so object-space viewdirection renders correctly.</p>
+        <div class="meta"><span class="pill-merged">● merged</span><span class="add">+2</span><span class="del">−2</span><span>GLSL · graphics</span></div>
+      </a>
+      <a class="pr" href="https://github.com/tektoncd/cli/pull/3353" target="_blank" rel="noopener">
+        <div class="org"><span>tektoncd/cli</span><span class="fdn">CD Foundation</span></div>
+        <h3>describe --last picks the newest CustomRun</h3>
+        <p>Fixed the CLI so tkn customrun describe --last really returns the most recent run.</p>
+        <div class="meta"><span class="pill-merged">● merged</span><span class="add">+83</span><span class="del">−1</span><span>Go</span></div>
+      </a>
+    </div>
+
+    <div class="log-head">
+      <div><h3>Every merged pull request</h3><div class="note" id="log-count"></div></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by organization"></div>
+    </div>
+    <div class="log" id="log"></div>
+    <p class="note">Taken from GitHub on 28 Nov 2026. Another 35 pull requests are open and in review, including work in Hyperledger Fabric, Meshery, GraphQL and Checkstyle.</p>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <div class="sec-head"><div class="deva">निर्माण</div><div class="kicker">Projects</div><h2>Things I've built.</h2></div>
+    <div class="proj">
+      <div class="idx">i.</div>
+      <div><h3>ShopKart · e-commerce web app</h3>
+        <ul>
+          <li>Single-page store with product listing, detail pages, category filtering and price sorting.</li>
+          <li>Global cart state (add, remove, change quantity) built on the React Context API.</li>
+          <li>Product data from the DummyJSON REST API, with loading states.</li>
+        </ul></div>
+      <div class="stack"><span>React.js</span><span>React Router</span><span>Context API</span><span>REST API</span><a class="plink" href="https://github.com/shubhamrai9122-creator/ps0-shopkart" target="_blank" rel="noopener">GitHub ↗</a><a class="plink" href="https://ps0-shopkart-five.vercel.app" target="_blank" rel="noopener">Live demo ↗</a></div>
+    </div>
+    <div class="proj">
+      <div class="idx">ii.</div>
+      <div><h3>Course Enrollment and Batch Management</h3>
+        <ul>
+          <li>MERN app for enrollment and batch allocation across weekday, weekend, online and offline batches.</li>
+          <li>Seat-availability and allocation logic that blocks duplicate enrollments and overbooking.</li>
+        </ul></div>
+      <div class="stack"><span>MongoDB</span><span>Express.js</span><span>React.js</span><span>Node.js</span><span>JWT</span><a class="plink" href="https://github.com/shubhamrai9122-creator/ps0-course-enrollment-system" target="_blank" rel="noopener">GitHub ↗</a><a class="plink" href="https://ps0-course-enrollment-system.vercel.app" target="_blank" rel="noopener">Live demo ↗</a></div>
+    </div>
+    <div class="proj">
+      <div class="idx">iii.</div>
+      <div><h3>Library Book Manager</h3>
+        <ul>
+          <li>Organizes and maintains a library's book records.</li>
+          <li>Create, read, update and delete (CRUD) operations with a modular structure.</li>
+        </ul></div>
+      <div class="stack"><span>React.js</span><span>React Router</span><span>Vite</span><a class="plink" href="https://github.com/shubhamrai9122-creator/Library-Book-Manager" target="_blank" rel="noopener">GitHub ↗</a><a class="plink" href="https://library-book-manager.vercel.app" target="_blank" rel="noopener">Live demo ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="achievements">
+  <div class="wrap">
+    <div class="sec-head"><div class="deva">उपलब्धियाँ</div><div class="kicker">Achievements</div><h2>Contests and clubs.</h2></div>
+    <div class="ach">
+      <article><div class="big">ICPC</div><h3>Regionalist 2026</h3><p>Qualified for the ICPC Kanpur Regional with Team HariAnanta.</p></article>
+      <article><div class="big">2★</div><h3>CodeChef, max 1400</h3><p>Rated contests on CodeChef, plus 500+ problems solved across CodeChef, Codeforces, LeetCode and CSES.</p></article>
+      <article><div class="big">1st</div><h3>War of Clubs</h3><p>Helped Kaizen Tech Coding Club win the inter-college War of Clubs competition.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="sec-head"><div class="deva">कौशल</div><div class="kicker">Skills</div><h2>What I work with.</h2></div>
+    <div class="skills">
+      <div><h4>Languages</h4><p>C++, Python, Java, JavaScript, Go (in open source)</p></div>
+      <div><h4>Frontend</h4><p>React.js, HTML, CSS, Tailwind CSS, Vite</p></div>
+      <div><h4>Backend</h4><p>Node.js, Express.js, REST APIs</p></div>
+      <div><h4>Databases</h4><p>MongoDB, Mongoose</p></div>
+      <div><h4>Fundamentals</h4><p>Data structures and algorithms, OOP, problem solving</p></div>
+      <div><h4>Tools</h4><p>Git, GitHub, VS Code</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><div class="deva">संपर्क</div><div class="kicker">Contact</div></div>
+    <h2>Have an internship or an issue that needs fixing? <em>Let's talk.</em></h2>
+    <div class="links">
+      <a class="btn solid" href="https://github.com/shubhamrai9122-creator" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/shubham-kumar-854210377/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://www.codechef.com/users/pure_frost_82" target="_blank" rel="noopener">CodeChef ↗</a>
+      <a class="btn" href="https://codeforces.com/profile/shubhamrai9122" target="_blank" rel="noopener">Codeforces ↗</a>
+      <span class="btn" style="user-select: all;">local.gmail8@gmail.com</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Shubham Kumar</span><span>Built for reading, fixing and shipping.</span></div></footer>
+
+<script>
+const PRS = [{"date": "2026-11-09", "num": 1732, "repo": "open-telemetry/opentelemetry-go-compile-instrumentation", "title": "docs: document that a hook can run before its package is initialized", "url": "https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/1732"}, {"date": "2026-11-22", "num": 5543, "repo": "WasmEdge/WasmEdge", "title": "fix(llvm): mark atomic rmw volatile to keep out-of-bounds traps", "url": "https://github.com/WasmEdge/WasmEdge/pull/5543"}, {"date": "2026-11-06", "num": 322, "repo": "WasmEdge/docs", "title": "docs: use real C API names in the plugin snippets", "url": "https://github.com/WasmEdge/docs/pull/322"}, {"date": "2026-11-03", "num": 10054, "repo": "sugarlabs/musicblocks", "title": "feat(musicutils): add the major and minor bebop scales", "url": "https://github.com/sugarlabs/musicblocks/pull/10054"}, {"date": "2026-10-30", "num": 9961, "repo": "sugarlabs/musicblocks", "title": "fix(musicutils): store the bebop scale's steps from the tonic up (Fixes #9959)", "url": "https://github.com/sugarlabs/musicblocks/pull/9961"}, {"date": "2026-10-30", "num": 505, "repo": "riscv/riscv-isa-explorer", "title": "fix: order Z-extensions by category in the landscape isa_string (#504)", "url": "https://github.com/riscv/riscv-isa-explorer/pull/505"}, {"date": "2026-10-27", "num": 494, "repo": "riscv/riscv-isa-explorer", "title": "fix: list custom X extensions last in the landscape isa_string", "url": "https://github.com/riscv/riscv-isa-explorer/pull/494"}, {"date": "2026-11-11", "num": 6040, "repo": "node-red/node-red", "title": "Use the plugin file when reporting a plugin load error line", "url": "https://github.com/node-red/node-red/pull/6040"}, {"date": "2026-10-27", "num": 463, "repo": "c2siorg/imagelab", "title": "fix(export): pass the anchor point to Blur, Box Filter, Erosion and Dilation", "url": "https://github.com/c2siorg/imagelab/pull/463"}, {"date": "2026-11-15", "num": 34901, "repo": "ArduPilot/ardupilot", "title": "AP_GPS: keep the sign of NMEA values between -1 and 0", "url": "https://github.com/ArduPilot/ardupilot/pull/34901"}, {"date": "2026-10-28", "num": 9856, "repo": "sugarlabs/musicblocks", "title": "fix(tuner): detect low notes and stop reading sharp (Fixes #9855)", "url": "https://github.com/sugarlabs/musicblocks/pull/9856"}, {"date": "2026-11-24", "num": 8090, "repo": "kubernetes-sigs/headlamp", "title": "frontend: Open route backend and pod volume links in the resource's cluster", "url": "https://github.com/kubernetes-sigs/headlamp/pull/8090"}, {"date": "2026-10-21", "num": 9688, "repo": "sugarlabs/musicblocks", "title": "fix(ToneActions): give each Set Instrument block its own cleanup listener", "url": "https://github.com/sugarlabs/musicblocks/pull/9688"}, {"date": "2026-10-21", "num": 3353, "repo": "tektoncd/cli", "title": "fix(customrun): describe --last picks the most recent CustomRun", "url": "https://github.com/tektoncd/cli/pull/3353"}, {"date": "2026-10-14", "num": 70872, "repo": "freeCodeCamp/freeCodeCamp", "title": "fix(curriculum): remove extra undefined output from closures example", "url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/70872"}, {"date": "2026-10-13", "num": 9481, "repo": "sugarlabs/musicblocks", "title": "fix(pitch): change octave at C in the nth modal pitch block", "url": "https://github.com/sugarlabs/musicblocks/pull/9481"}, {"date": "2026-10-14", "num": 9479, "repo": "sugarlabs/musicblocks", "title": "fix(pitch): give scalar change in pitch its own help text and example", "url": "https://github.com/sugarlabs/musicblocks/pull/9479"}, {"date": "2026-10-11", "num": 399, "repo": "riscv/riscv-isa-explorer", "title": "fix(data): link six unmapped extensions to the files that define them", "url": "https://github.com/riscv/riscv-isa-explorer/pull/399"}, {"date": "2026-10-14", "num": 5993, "repo": "node-red/node-red", "title": "Support node:-prefixed core modules in parseModuleName", "url": "https://github.com/node-red/node-red/pull/5993"}, {"date": "2026-10-27", "num": 3384, "repo": "confidential-containers/cloud-api-adaptor", "title": "build: remove unused cloudimg entries and schema", "url": "https://github.com/confidential-containers/cloud-api-adaptor/pull/3384"}, {"date": "2026-10-11", "num": 505, "repo": "onnx/ir-py", "title": "docs: add autosummary for onnx_ir.passes.common passes", "url": "https://github.com/onnx/ir-py/pull/505"}, {"date": "2026-10-10", "num": 3109, "repo": "AcademySoftwareFoundation/MaterialX", "title": "Use world inverse matrix for object-space `viewdirection` in HW shading", "url": "https://github.com/AcademySoftwareFoundation/MaterialX/pull/3109"}, {"date": "2026-10-21", "num": 3336, "repo": "tektoncd/cli", "title": "fix(customrun): return error when customrun is not found during delete", "url": "https://github.com/tektoncd/cli/pull/3336"}, {"date": "2026-10-12", "num": 1468, "repo": "open-telemetry/opentelemetry-go-compile-instrumentation", "title": "fix(pkg/runtime): aggregate shutdown errors across providers", "url": "https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/1468"}, {"date": "2026-10-11", "num": 1954, "repo": "jenkins-infra/plugin-modernizer-tool", "title": "fix: update JDK versions in existing Jenkinsfile for UpgradeNextMajorParentVersion", "url": "https://github.com/jenkins-infra/plugin-modernizer-tool/pull/1954"}, {"date": "2026-10-28", "num": 2139, "repo": "cncf/mentoring", "title": "fix: update TOC Mentoring Subproject paths and 2027 labeler configuration", "url": "https://github.com/cncf/mentoring/pull/2139"}, {"date": "2026-10-12", "num": 5350, "repo": "aboutcode-org/scancode-toolkit", "title": "Handle unhandled JSONDecodeError in get_results_cache_data", "url": "https://github.com/aboutcode-org/scancode-toolkit/pull/5350"}, {"date": "2026-10-19", "num": 393, "repo": "c2siorg/imagelab", "title": "fix(workspace): update block stats and dirty state on non-singleton block creation", "url": "https://github.com/c2siorg/imagelab/pull/393"}, {"date": "2026-11-25", "num": 7869, "repo": "kubernetes-sigs/headlamp", "title": "backend: config: Support reading OIDC client ID and secret from files", "url": "https://github.com/kubernetes-sigs/headlamp/pull/7869"}, {"date": "2026-10-10", "num": 1848, "repo": "foss42/apidash", "title": "fix(better_networking): return null when all rows are disabled in getEnabledRows", "url": "https://github.com/foss42/apidash/pull/1848"}, {"date": "2026-10-30", "num": 51903, "repo": "open-telemetry/opentelemetry-collector-contrib", "title": "[exporter/azuredataexplorer] Propagate context to ingestion submission", "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/51903"}, {"date": "2026-10-09", "num": 888, "repo": "beagleboard/bb-imager-rs", "title": "docs: Add bb-imager-cli installation and prioritize install on homepage", "url": "https://github.com/beagleboard/bb-imager-rs/pull/888"}, {"date": "2026-10-09", "num": 34685, "repo": "ArduPilot/ardupilot", "title": "AP_HAL_ESP32: zero-initialize rmt_config_t in RMT signal readers", "url": "https://github.com/ArduPilot/ardupilot/pull/34685"}, {"date": "2026-10-09", "num": 70769, "repo": "freeCodeCamp/freeCodeCamp", "title": "fix(curriculum): correct string indexing and input error explanations in error handling review", "url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/70769"}, {"date": "2026-11-16", "num": 999, "repo": "accordproject/template-playground", "title": "fix: support dark mode in design v2", "url": "https://github.com/accordproject/template-playground/pull/999"}];
+const orgOf = p => p.repo.split("/")[0];
+const orgs = [...new Set(PRS.map(orgOf))];
+const counts = Object.fromEntries(orgs.map(o => [o, PRS.filter(p => orgOf(p) === o).length]));
+orgs.sort((a,b) => counts[b] - counts[a] || a.localeCompare(b));
+
+// marquee (duplicated once for a seamless loop)
+const mq = document.getElementById("marquee");
+const names = orgs.map(o => o.replace(/-/g, " "));
+[...names, ...names].forEach(n => { const s = document.createElement("span"); s.textContent = n; mq.appendChild(s); });
+
+document.getElementById("stat-prs").textContent = PRS.length;
+document.getElementById("stat-orgs").textContent = orgs.length;
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day:"2-digit", month:"short", year:"numeric" });
+let active = "all";
+function render() {
+  const rows = PRS.filter(p => active === "all" || orgOf(p) === active).sort((a,b) => b.date.localeCompare(a.date));
+  document.getElementById("log").innerHTML = rows.map(p =>
+    `<a href="${p.url}" target="_blank" rel="noopener"><span class="d">${fmt(p.date)}</span><span class="r">${esc(p.repo)}</span><span class="t">${esc(p.title)}</span><span class="n">#${p.num}</span></a>`).join("");
+  document.getElementById("log-count").textContent = `${rows.length} merged ${rows.length === 1 ? "pull request" : "pull requests"}${active === "all" ? ` across ${orgs.length} organizations` : ` in ${active}`}, newest first`;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.org === active)));
+}
+const chips = document.getElementById("chips");
+[["all", `All · ${PRS.length}`], ...orgs.filter(o => counts[o] > 1).map(o => [o, `${o} · ${counts[o]}`])].forEach(([o, label]) => {
+  const b = document.createElement("button"); b.className = "chip"; b.dataset.org = o; b.textContent = label; b.type = "button";
+  b.addEventListener("click", () => { active = (active === o && o !== "all") ? "all" : o; render(); });
+  chips.appendChild(b);
+});
+render();
+</script>
+
+</body>
+</html>
