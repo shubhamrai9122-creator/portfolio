@@ -147,7 +147,13 @@ h1 .s { font-size: 1.04em; }
 .target { position: absolute; z-index: 3; right: calc(min(52vw, 640px) * .86); top: 112px; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); text-align: right; }
 .target b { color: var(--text); font-weight: 500; display: block; }
 .target::after { content: ""; position: absolute; right: -90px; top: 8px; width: 80px; height: 1px; background: linear-gradient(90deg, var(--line-2), transparent); }
-.giant { position: relative; z-index: 2; margin-top: auto; padding-top: 40px; font-weight: 600; text-transform: uppercase; letter-spacing: -.05em; line-height: .78; font-size: clamp(70px, 17.2vw, 280px); text-align: center; white-space: nowrap; user-select: none; background: linear-gradient(180deg, var(--text) 0%, color-mix(in srgb, var(--text) 30%, transparent) 70%, transparent 100%); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .9; }
+.quote { position: relative; z-index: 2; margin: auto auto 0; padding: 60px 24px 44px; text-align: center; max-width: 1180px; }
+.quote blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(34px, 5.4vw, 82px); line-height: 1.04; letter-spacing: -.02em; color: var(--text); text-wrap: balance; }
+.quote blockquote::before, .quote blockquote::after { color: var(--gold); }
+.quote blockquote::before { content: "\201C"; } .quote blockquote::after { content: "\201D"; }
+.quote blockquote span { color: var(--gold); }
+.quote figcaption { margin-top: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 12px; }
+.quote figcaption::before, .quote figcaption::after { content: ""; width: 34px; height: 1px; background: var(--line-2); }
 .chapters { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid var(--line); margin-top: -1px; }
 .chapters a { padding: 22px 22px 30px 0; text-decoration: none; display: block; }
 .chapters a + a { padding-left: 22px; border-left: 1px solid var(--line); }
@@ -401,7 +407,7 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
       <a class="link-line dim" href="Shubham_Kumar_Resume.pdf" target="_blank" rel="noopener">↓ Resume</a>
     </div>
   </div>
-  <div class="giant" aria-hidden="true">Shubham</div>
+  <figure class="quote reveal"><blockquote>Talk is cheap. <span>Show me the code.</span></blockquote><figcaption>Linus Torvalds</figcaption></figure>
   <div class="wrap">
     <nav class="chapters" aria-label="Chapters">
       <a href="#open-source"><div class="n">01</div><div class="t">Open source</div><div class="d"><span data-n="prs">35</span> merged PRs across <span data-n="orgs">19</span> organizations.</div></a>
