@@ -6,7 +6,7 @@ Live: https://raishubham.tech
 
 ## Structure
 
-A single static page, `index.html`, with inline CSS and JavaScript and no build step. Fonts load from Google Fonts and organization logos from GitHub.
+A single static page, `index.html`, with inline CSS and JavaScript and no build step: a deep-space theme with a canvas starfield, a procedurally drawn moon, glass panels and light and dark modes. Fonts load from Google Fonts and organization logos from GitHub.
 
 - **Open source:** one tile per organization (logo and merged-PR count). Selecting a tile opens a panel with its pull requests. Edit the `PRS`, `ORGS` and `FEATURED` data in the script.
 - **Projects:** 3D cards built from the `PROJECTS` list, each with an illustration in `img/projects/`; selecting one opens its details.
