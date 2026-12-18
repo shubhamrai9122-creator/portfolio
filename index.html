@@ -132,7 +132,8 @@ main { overflow-x: clip; }
 .hero .wrap { position: relative; z-index: 2; width: 100%; }
 .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
 .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); flex: none; }
-h1 { font-weight: 300; text-transform: uppercase; font-size: clamp(40px, 6.4vw, 92px); line-height: .98; letter-spacing: -.035em; margin: 26px 0 0; max-width: 13ch; }
+h1 { font-weight: 300; text-transform: uppercase; font-size: clamp(54px, 8.6vw, 128px); line-height: .92; letter-spacing: -.04em; margin: 26px 0 0; max-width: 9ch; }
+h1 .s { display: block; }
 h1 .s { font-size: 1.04em; }
 .lede { max-width: 50ch; color: var(--text-2); font-size: clamp(16px, 1.4vw, 18px); margin: 28px 0 0; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 36px; }
@@ -391,8 +392,8 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
 <section class="hero" id="top" aria-label="Introduction">
   <div class="moon-wrap" aria-hidden="true"><div class="orbit-line"></div><canvas id="moon"></canvas></div>
   <div class="wrap">
-    <div class="eyebrow">Shubham Kumar — Open-source contributor &amp; competitive programmer · India</div>
-    <h1>I send fixes <em class="s">upstream</em> &amp; build with AI.</h1>
+    <div class="eyebrow">Open-source contributor &amp; competitive programmer · India</div>
+    <h1>Shubham <em class="s">Kumar</em></h1>
     <p class="lede">ICPC Regionalist and CodeChef 2-Star. I trace bugs in large codebases like Kubernetes Headlamp, OpenTelemetry, WasmEdge and ArduPilot, and I build full-stack and RAG apps that answer only from real data.</p>
     <div class="cta">
       <a class="link-line" href="#open-source">Explore merged work →</a>
