@@ -89,6 +89,14 @@ em.s, .s { font-family: var(--serif); font-style: italic; font-weight: 400; colo
     var(--bg); }
 .grain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
+/* ---------- star cursor (mouse only) ---------- */
+#cursor { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; pointer-events: none; display: none; }
+@media (hover: hover) and (pointer: fine) {
+  html.star-cursor, html.star-cursor * { cursor: none !important; }
+  html.star-cursor #cursor { display: block; }
+  html.star-cursor dialog, html.star-cursor dialog * { cursor: auto !important; }
+  html.star-cursor dialog a, html.star-cursor dialog button { cursor: pointer !important; }
+}
 /* ---------- loader ---------- */
 #loader { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--bg); transition: opacity .7s ease, visibility .7s; }
 #loader.done { opacity: 0; visibility: hidden; }
@@ -363,6 +371,7 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
 <div class="nebula"></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="grain"></div>
+<canvas id="cursor" aria-hidden="true"></canvas>
 
 <div id="loader" role="status" aria-label="Loading portfolio">
   <div class="inner">
@@ -920,6 +929,76 @@ if (!still) {
   document.addEventListener("pointerleave", () => document.querySelectorAll(".tilt[data-active]").forEach(reset));
 }
 function reset(t) { t.style.setProperty("--rx", "0deg"); t.style.setProperty("--ry", "0deg"); delete t.dataset.active; }
+
+// ----- star cursor: a glowing four-point star with a trail of star dust -----
+(function () {
+  if (still || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const c = document.getElementById("cursor"), x = c.getContext("2d");
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  let W = 0, H = 0, px = -100, py = -100, seen = false, hot = 0, hotTarget = 0, down = 0, rot = 0;
+  const dust = [];
+  function size() { W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr; }
+  size(); addEventListener("resize", size);
+  document.documentElement.classList.add("star-cursor");
+  const light = () => document.documentElement.dataset.theme === "light";
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const nx = e.clientX * dpr, ny = e.clientY * dpr;
+    if (seen) {
+      const d = Math.hypot(nx - px, ny - py), n = Math.min(6, Math.floor(d / (7 * dpr)) + 1);
+      for (let i = 0; i < n; i++) {
+        const t = i / n;
+        dust.push({ x: px + (nx - px) * t + (Math.random() - .5) * 6 * dpr, y: py + (ny - py) * t + (Math.random() - .5) * 6 * dpr,
+          vx: (Math.random() - .5) * .5 * dpr, vy: (Math.random() - .2) * .6 * dpr, life: 1, r: (Math.random() * 1.6 + .6) * dpr, tw: Math.random() * 6.28 });
+      }
+    }
+    px = nx; py = ny; seen = true;
+    hotTarget = e.target.closest?.("a, button, [role=button], .proj-card, .org-tile") ? 1 : 0;
+  }, { passive: true });
+  addEventListener("pointerdown", () => {
+    down = 1;
+    for (let i = 0; i < 16; i++) { const a = (i / 16) * 6.283, v = (1.5 + Math.random() * 2.5) * dpr;
+      dust.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, r: (Math.random() * 1.4 + .8) * dpr, tw: Math.random() * 6.28 }); }
+  });
+  document.addEventListener("mouseleave", () => { seen = false; px = py = -100; });
+  function star(cx, cy, R, r, angle, fill) {
+    x.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = angle + i * Math.PI / 4, rad = i % 2 ? r : R;
+      x.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+    }
+    x.closePath(); x.fillStyle = fill; x.fill();
+  }
+  (function frame() {
+    x.clearRect(0, 0, W, H);
+    const gold = light() ? "154,106,18" : "241,213,154";
+    const core = light() ? "120,80,10" : "255,250,235";
+    for (let i = dust.length - 1; i >= 0; i--) {
+      const p = dust[i];
+      p.x += p.vx; p.y += p.vy; p.vx *= .96; p.vy = p.vy * .96 + .02 * dpr; p.life -= .022; p.tw += .3;
+      if (p.life <= 0) { dust.splice(i, 1); continue; }
+      const a = p.life * (.55 + .45 * Math.sin(p.tw));
+      x.globalAlpha = a; x.fillStyle = `rgb(${gold})`;
+      x.beginPath(); x.arc(p.x, p.y, p.r * p.life, 0, 6.283); x.fill();
+    }
+    x.globalAlpha = 1;
+    if (seen) {
+      hot += (hotTarget - hot) * .18; down *= .85; rot += .01 + hot * .02;
+      const s = (1 + hot * .7 - down * .25) * dpr;
+      const g = x.createRadialGradient(px, py, 0, px, py, 22 * s);
+      g.addColorStop(0, `rgba(${gold},.45)`); g.addColorStop(1, `rgba(${gold},0)`);
+      x.fillStyle = g; x.beginPath(); x.arc(px, py, 22 * s, 0, 6.283); x.fill();
+      star(px, py, 11 * s, 2.4 * s, rot - Math.PI / 2, `rgb(${gold})`);
+      star(px, py, 6 * s, 1.4 * s, rot - Math.PI / 2 + Math.PI / 4, `rgba(${core},.9)`);
+      x.beginPath(); x.arc(px, py, 1.6 * dpr, 0, 6.283); x.fillStyle = `rgb(${core})`; x.fill();
+      if (hot > .05) {
+        x.globalAlpha = hot * .8; x.strokeStyle = `rgb(${gold})`; x.lineWidth = 1 * dpr;
+        x.beginPath(); x.arc(px, py, 20 * s, 0, 6.283); x.stroke(); x.globalAlpha = 1;
+      }
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
 
 // ----- menu, copy, theme -----
 const drawer = document.getElementById("drawer"), menuBtn = document.getElementById("menu-btn");
