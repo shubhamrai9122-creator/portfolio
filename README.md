@@ -2,7 +2,7 @@
 
 Personal portfolio: open-source contributions, projects, competitive programming and education.
 
-Live: https://shubham-kumar-portfolio-dusky.vercel.app
+Live: https://raishubham.tech
 
 ## Structure
 
