@@ -18,9 +18,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one long scroll; Devanagari eyebrows mark sections; open source is the centrepiece. Night ink by default, warm paper in light mode. */
+/* Layout: one long scroll; large italic words and numbers mark sections; open source is the centrepiece. Night ink by default, warm paper in light mode. */
 :root {
   --ink: #0c1020;
   --ink-2: #131932;
@@ -40,7 +40,6 @@
   --display: "Fraunces", Georgia, "Times New Roman", serif;
   --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --deva: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
@@ -79,7 +78,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--saffron); outli
 nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--nav-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
 .mark { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-.mark span.glyph { font-family: var(--deva); font-size: 20px; color: var(--saffron); letter-spacing: 0; line-height: 1; }
+.mark span.glyph { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 20px; color: var(--saffron); letter-spacing: 0; line-height: 1; text-transform: none; }
 nav.top ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
 nav.top ul a { text-decoration: none; color: var(--muted); }
 nav.top ul a:hover { color: var(--paper); }
@@ -113,9 +112,9 @@ h1 em { font-style: italic; font-weight: 500; color: var(--saffron); }
 /* sections */
 section.block { padding-block: 88px 24px; scroll-margin-top: 60px; }
 .sec-head { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: end; margin-bottom: 40px; }
-.sec-head .deva { font-family: var(--deva); font-size: clamp(44px, 7vw, 76px); color: var(--saffron); line-height: 1; grid-row: span 2; }
+.sec-head .word { font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(44px, 7vw, 76px); color: var(--saffron); line-height: 1; grid-row: span 2; letter-spacing: -.02em; }
 .sec-head > * { min-width: 0; }
-@media (max-width: 600px) { .sec-head { grid-template-columns: 1fr; } .sec-head .deva { grid-row: auto; } }
+@media (max-width: 600px) { .sec-head { grid-template-columns: 1fr; } .sec-head .word { grid-row: auto; } }
 .sec-head .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 h2 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; margin: 0; letter-spacing: -.015em; text-wrap: balance; }
 h3 { font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.2; margin: 0; text-wrap: balance; }
@@ -133,12 +132,13 @@ h3 { font-family: var(--display); font-weight: 500; font-size: 22px; line-height
 @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; gap: 28px; } }
 
 /* shared 3D tiles */
-.scene { perspective: 1100px; }
-.tilt { --rx: 0deg; --ry: 0deg; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s; will-change: transform; }
+.scene { }
+.tilt { --rx: 0deg; --ry: 0deg; transform-style: preserve-3d; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s; will-change: transform; }
 .tilt[data-active] { transition: transform .08s linear, box-shadow .3s, border-color .3s; }
 .tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.22), transparent 55%); }
 .tilt[data-active]::after { opacity: 1; }
-.lift { transform: translateZ(34px); }
+.lift { transform: translateZ(30px); }
+.proj-card .shot.lift { transform: translateZ(14px); }
 .lift-sm { transform: translateZ(18px); }
 
 /* open-source organization wall */
@@ -153,11 +153,16 @@ h3 { font-family: var(--display); font-weight: 500; font-size: 22px; line-height
 .note { font-size: 13.5px; color: var(--muted); margin-top: 18px; }
 
 /* projects as 3D boxes */
-.proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
-.proj-card { position: relative; min-height: 270px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 22px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow), inset 0 1px 0 var(--edge); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+.proj-card { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; padding: 14px 14px 20px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow), inset 0 1px 0 var(--edge); color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .proj-card:hover, .proj-card:focus-visible { border-color: var(--saffron); }
 .proj-card .glyph { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-family: var(--display); font-size: 26px; font-style: italic; color: var(--ink); background: linear-gradient(140deg, var(--saffron), #f6c977); box-shadow: 0 12px 24px -12px var(--saffron); }
-.proj-card .idx { position: absolute; top: 18px; right: 22px; font-family: var(--display); font-style: italic; font-size: 30px; color: var(--saffron); opacity: .55; }
+.proj-card .shot { display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; box-shadow: 0 16px 30px -18px rgba(0,0,0,.7); }
+.proj-card .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.proj-card:hover .shot img { transform: scale(1.05); }
+.proj-card > .lift-sm, .proj-card > .chipset, .proj-card > .open { padding-inline: 8px; }
+.proj-card .open { margin-top: auto; }
+.proj-card .idx { position: absolute; top: 22px; right: 24px; z-index: 1; text-shadow: 0 2px 10px rgba(0,0,0,.6); font-family: var(--display); font-style: italic; font-size: 28px; color: #fff; opacity: .9; transform: translateZ(50px); }
 .proj-card h3 { font-size: 21px; }
 .proj-card p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
 .proj-card .chipset { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -173,6 +178,9 @@ dialog.panel::backdrop { background: rgba(8,10,20,.55); backdrop-filter: blur(6p
 @keyframes fade { from { opacity: 0; } }
 .panel-head { display: flex; align-items: center; gap: 16px; padding: 22px 24px; border-bottom: 1px solid var(--line); }
 .panel-head .org-logo { width: 54px; height: 54px; flex: none; }
+.panel-head .glyph { overflow: hidden; } .panel-head .glyph img { width: 100%; height: 100%; object-fit: cover; }
+.panel-shot { margin: 16px 0 0; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; }
+.panel-shot img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .panel-head .glyph { width: 54px; height: 54px; flex: none; border-radius: 14px; display: grid; place-items: center; font-family: var(--display); font-size: 26px; font-style: italic; color: var(--ink); background: linear-gradient(140deg, var(--saffron), #f6c977); }
 .panel-head h3 { font-size: 24px; }
 .panel-head .sub { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -233,7 +241,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <nav class="top">
   <div class="wrap">
-    <a class="mark" href="#top"><span class="glyph">शु</span>Shubham Kumar</a>
+    <a class="mark" href="#top"><span class="glyph">SK</span>Shubham Kumar</a>
     <div class="nav-right">
     <ul>
       <li><a href="#about">About</a></li>
@@ -241,6 +249,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <li><a href="#projects">Projects</a></li>
       <li><a href="#achievements">Achievements</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="Shubham_Kumar_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
     </ul>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀︎</button>
     </div>
@@ -254,6 +263,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <p class="lede">I write code that ships upstream. ICPC Regionalist, CodeChef 2-Star, and an open-source contributor with merged pull requests in Kubernetes Headlamp, OpenTelemetry, WasmEdge, ArduPilot, Node-RED and more.</p>
     <div class="cta">
       <a class="btn solid" href="#open-source">See my merged PRs ↓</a>
+      <a class="btn" href="Shubham_Kumar_Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
       <a class="btn" href="https://github.com/shubhamrai9122-creator" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
     <div class="stats" aria-label="Highlights">
@@ -269,7 +279,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <main>
 <section class="block" id="about">
   <div class="wrap">
-    <div class="sec-head"><div class="deva">परिचय</div><div class="kicker">About</div><h2>A competitive programmer who reads other people's code for fun.</h2></div>
+    <div class="sec-head"><div class="word">About</div><div class="kicker">01</div><h2>A competitive programmer who reads other people's code for fun.</h2></div>
     <div class="about-grid">
       <div class="prose">
         <p>I'm a second-year Computer Science student at Hi-Tech Institute of Technology, Ghaziabad, studying through Mirai School of Technology. My base is data structures and algorithms. I practise every week on CodeChef, Codeforces, LeetCode and CSES, and in 2026 my team HariAnanta qualified for the ICPC Kanpur Regional.</p>
@@ -292,7 +302,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <section class="block" id="open-source">
   <div class="wrap">
-    <div class="sec-head"><div class="deva">योगदान</div><div class="kicker">Open source</div><h2>Merged upstream in GSoC and LFX organizations.</h2></div>
+    <div class="sec-head"><div class="word">Open source</div><div class="kicker">02</div><h2>Merged upstream in GSoC and LFX organizations.</h2></div>
     <p class="prose" style="margin:0 0 28px">Each tile is an organization that merged my work. Select one to see its pull requests.</p>
     <div class="org-wall scene" id="org-wall"></div>
     <p class="note">Taken from GitHub on 28 Nov 2026. Another 35 pull requests are open and in review, including work in Hyperledger Fabric, Meshery, GraphQL and Checkstyle.</p>
@@ -301,7 +311,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <section class="block" id="projects">
   <div class="wrap">
-    <div class="sec-head"><div class="deva">निर्माण</div><div class="kicker">Projects</div><h2>Things I've built.</h2></div>
+    <div class="sec-head"><div class="word">Projects</div><div class="kicker">03</div><h2>Things I've built.</h2></div>
     <div class="proj-grid scene" id="proj-grid"></div>
   </div>
 </section>
@@ -313,7 +323,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <section class="block" id="achievements">
   <div class="wrap">
-    <div class="sec-head"><div class="deva">उपलब्धियाँ</div><div class="kicker">Achievements</div><h2>Contests and clubs.</h2></div>
+    <div class="sec-head"><div class="word">Achievements</div><div class="kicker">04</div><h2>Contests and clubs.</h2></div>
     <div class="ach">
       <article><div class="big">ICPC</div><h3>Regionalist 2026</h3><p>Qualified for the ICPC Kanpur Regional with Team HariAnanta.</p></article>
       <article><div class="big">2★</div><h3>CodeChef, max 1400</h3><p>Rated contests on CodeChef, plus 500+ problems solved across CodeChef, Codeforces, LeetCode and CSES.</p></article>
@@ -324,7 +334,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <section class="block" id="skills">
   <div class="wrap">
-    <div class="sec-head"><div class="deva">कौशल</div><div class="kicker">Skills</div><h2>What I work with.</h2></div>
+    <div class="sec-head"><div class="word">Skills</div><div class="kicker">05</div><h2>What I work with.</h2></div>
     <div class="skills">
       <div><h4>Languages</h4><p>C++, Python, Java, JavaScript, Go (in open source)</p></div>
       <div><h4>Frontend</h4><p>React.js, HTML, CSS, Tailwind CSS, Vite</p></div>
@@ -338,14 +348,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="sec-head"><div class="deva">संपर्क</div><div class="kicker">Contact</div></div>
+    <div class="sec-head"><div class="word">Contact</div><div class="kicker">06</div></div>
     <h2>Have an internship or an issue that needs fixing? <em>Let's talk.</em></h2>
     <div class="links">
       <a class="btn solid" href="https://github.com/shubhamrai9122-creator" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/shubham-kumar-854210377/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="https://www.codechef.com/users/pure_frost_82" target="_blank" rel="noopener">CodeChef ↗</a>
       <a class="btn" href="https://codeforces.com/profile/shubhamrai9122" target="_blank" rel="noopener">Codeforces ↗</a>
-      <span class="btn" style="user-select: all;">local.gmail8@gmail.com</span>
+      <a class="btn" href="mailto:shubhamrai9122@gmail.com">shubhamrai9122@gmail.com</a>
+      <a class="btn" href="Shubham_Kumar_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↓</a>
     </div>
   </div>
 </section>
@@ -391,9 +402,10 @@ const FEATURED = {
   "https://github.com/tektoncd/cli/pull/3353": { desc: "Fixed the CLI so tkn customrun describe --last really returns the most recent run.", add: "+83", del: "−1", extra: "Go" },
 };
 
+const GH = "https://github.com/shubhamrai9122-creator/";
 const PROJECTS = [
   {
-    glyph: "D", title: "Dayleaf", featured: "Latest · AI + 3D",
+    img: "dayleaf", title: "Dayleaf", featured: "Latest · AI + 3D",
     tagline: "AI wellness journal for Indian home cooks, with 3D scenes.",
     points: [
       "Wellness journal inspired by SuperLiving's June 2026 Series A: weekly meal plan, food, water and habit tracking, and progress charts.",
@@ -402,35 +414,92 @@ const PROJECTS = [
       "Accounts with scrypt-hashed passphrases and sessions in MongoDB, served by Vercel Functions.",
     ],
     stack: ["React 19", "TypeScript", "three.js", "Gemini API", "MongoDB", "Vercel"],
-    github: "https://github.com/shubhamrai9122-creator/dayleaf", live: "https://dayleaf-alpha.vercel.app",
+    github: GH + "dayleaf", live: "https://dayleaf-alpha.vercel.app",
   },
   {
-    glyph: "S", title: "ShopKart", tagline: "E-commerce single-page store.",
+    img: "viva", title: "AI Viva Agent", featured: "AI · Voice",
+    tagline: "Voice AI examiner that runs and scores a technical viva.",
+    points: [
+      "Runs a timed spoken viva, adapts its next question to each answer, and scores the student against a weighted rubric with transcript evidence.",
+      "Faculty build question banks from CSV or JSON, or upload a PDF or image of a question paper (read with OCR); AI-drafted questions stay drafts until approved.",
+      "Students sign in with a one-time email code; every score and decision is kept in an audit trail.",
+      "Uses the Claude API, or a free rule-based mock mode when no API key is set.",
+    ],
+    stack: ["Node.js", "Express.js", "Claude API", "libSQL", "Tesseract.js"],
+    github: GH + "ai-viva-agent", live: "https://ai-viva-agent.vercel.app",
+  },
+  {
+    img: "rag-hr", title: "HR Policy RAG Assistant", featured: "AI · RAG",
+    tagline: "Answers HR questions only from a 50-page company handbook.",
+    points: [
+      "Hybrid retrieval: ChromaDB vector search plus BM25 keyword search, so exact terms like Band-3 are never missed.",
+      "A cross-encoder re-ranks the chunks, and a relevance gate answers \"not found\" without calling the LLM, so it can't make things up.",
+      "Gemini answers only from the retrieved chunks; answers that cite no retrieved chunk are rejected.",
+      "5 / 5 assessment questions correct in the automated evaluation; pytest suite and a Streamlit chat UI.",
+    ],
+    stack: ["Python", "ChromaDB", "Sentence Transformers", "BM25", "Gemini", "Streamlit"],
+    github: GH + "novapay-hr-rag-assistant",
+  },
+  {
+    img: "rag-ocr", title: "RAG over a Scanned PDF", featured: "AI · OCR",
+    tagline: "Question answering over a document that exists only as images.",
+    points: [
+      "Reads a 10-page scanned handbook with Tesseract OCR, then cleans headers, footers and OCR noise.",
+      "Semantic chunking, Sentence Transformers embeddings and ChromaDB, with hybrid BM25 + dense search merged by Reciprocal Rank Fusion.",
+      "Answers cite the page and refuse out-of-scope questions; no external LLM API, so it runs free and offline.",
+      "Evaluated on a golden test set: Hit Rate@3 1.00, MRR 1.00, faithfulness 1.00.",
+    ],
+    stack: ["Python", "Tesseract OCR", "PyMuPDF", "ChromaDB", "BM25", "Cross-encoder"],
+    github: GH + "rag-image-to-text-pipeline",
+  },
+  {
+    img: "history-bot", title: "History Catalogue Bot", featured: "AI · RAG",
+    tagline: "Chatbot over a 91-page publisher catalogue, with page references.",
+    points: [
+      "RAG chatbot over the Orient BlackSwan History Catalogue 2024–25.",
+      "Every answer comes with the page it was found on and a word-for-word quote; a reference opens the PDF at that page.",
+      "Replies \"Not found\" when the catalogue doesn't contain the answer, instead of guessing.",
+    ],
+    stack: ["Python", "LangChain", "ChromaDB", "Gemini", "FastAPI"],
+    github: GH + "orient-blackswan-history-bot",
+  },
+  {
+    img: "shopkart", title: "ShopKart", tagline: "E-commerce single-page store.",
     points: [
       "Single-page store with product listing, detail pages, category filtering and price sorting.",
       "Global cart state (add, remove, change quantity) built on the React Context API.",
       "Product data from the DummyJSON REST API, with loading states.",
     ],
     stack: ["React.js", "React Router", "Context API", "REST API"],
-    github: "https://github.com/shubhamrai9122-creator/ps0-shopkart", live: "https://ps0-shopkart-five.vercel.app",
+    github: GH + "ps0-shopkart", live: "https://ps0-shopkart-five.vercel.app",
   },
   {
-    glyph: "C", title: "Course Enrollment", tagline: "MERN enrollment and batch management.",
+    img: "enrollment", title: "Course Enrollment", tagline: "MERN enrollment and batch management.",
     points: [
       "MERN app for enrollment and batch allocation across weekday, weekend, online and offline batches.",
       "Seat-availability and allocation logic that blocks duplicate enrollments and overbooking.",
     ],
     stack: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT"],
-    github: "https://github.com/shubhamrai9122-creator/ps0-course-enrollment-system", live: "https://ps0-course-enrollment-system.vercel.app",
+    github: GH + "ps0-course-enrollment-system", live: "https://ps0-course-enrollment-system.vercel.app",
   },
   {
-    glyph: "L", title: "Library Book Manager", tagline: "CRUD app for a library's book records.",
+    img: "athenaeum", title: "Athenaeum Library System", tagline: "Book lending with roles, copy tracking and overdue fines.",
+    points: [
+      "Separate member and librarian roles: members request and return books, librarians approve loans and manage the catalogue.",
+      "Copy tracking with safeguards: no loans when no copies are left, a limit of 3 active books, and no deleting books that are out on loan.",
+      "Overdue fines calculated automatically at ₹10 per day, plus a dashboard with the most-borrowed books.",
+    ],
+    stack: ["Node.js", "Express.js", "EJS", "MongoDB", "Tailwind CSS"],
+    github: GH + "library-management",
+  },
+  {
+    img: "library", title: "Library Book Manager", tagline: "CRUD app for a library's book records.",
     points: [
       "Organizes and maintains a library's book records.",
       "Create, read, update and delete (CRUD) operations with a modular structure.",
     ],
     stack: ["React.js", "React Router", "Vite"],
-    github: "https://github.com/shubhamrai9122-creator/Library-Book-Manager", live: "https://library-book-manager.vercel.app",
+    github: GH + "Library-Book-Manager", live: "https://library-book-manager.vercel.app",
   },
 ];
 
@@ -450,7 +519,7 @@ document.getElementById("stat-orgs").textContent = orgs.length;
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-const roman = n => ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"][n] || String(n + 1);
+const roman = n => ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"][n] || String(n + 1);
 
 // Organization logo from GitHub, with the initial as a fallback if it can't load.
 function logo(org) {
@@ -476,8 +545,8 @@ wall.innerHTML = orgs.map(o => `
 const grid = document.getElementById("proj-grid");
 grid.innerHTML = PROJECTS.map((p, i) => `
   <button class="proj-card tilt" type="button" data-project="${i}" aria-label="${esc(p.title)}: ${esc(p.tagline)}">
+    <span class="shot lift"><img src="img/projects/${p.img}.svg" alt="" loading="lazy" width="640" height="360"></span>
     <span class="idx">${roman(i)}.</span>
-    <span class="glyph lift">${esc(p.glyph)}</span>
     <span class="lift-sm">
       ${p.featured ? `<span class="featured-tag">${esc(p.featured)}</span>` : ""}
       <h3>${esc(p.title)}</h3>
@@ -509,10 +578,10 @@ function openOrg(o) {
 }
 function openProject(i) {
   const p = PROJECTS[i];
-  head.innerHTML = `<span class="glyph">${esc(p.glyph)}</span><div><h3 id="panel-title">${esc(p.title)}</h3><div class="sub">${esc(p.tagline)}</div></div>${closeBtn}`;
-  body.innerHTML = `<ul>${p.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+  head.innerHTML = `<span class="glyph"><img src="img/projects/${p.img}.svg" alt=""></span><div><h3 id="panel-title">${esc(p.title)}</h3><div class="sub">${esc(p.tagline)}</div></div>${closeBtn}`;
+  body.innerHTML = `<div class="panel-shot"><img src="img/projects/${p.img}.svg" alt="Illustration of ${esc(p.title)}" width="640" height="360"></div><ul>${p.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
     <div class="stack">${p.stack.map(t => `<span>${esc(t)}</span>`).join("")}</div>
-    <div class="stack"><a class="plink" href="${p.github}" target="_blank" rel="noopener">GitHub ↗</a><a class="plink" href="${p.live}" target="_blank" rel="noopener">Live demo ↗</a></div>`;
+    <div class="stack"><a class="plink" href="${p.github}" target="_blank" rel="noopener">GitHub ↗</a>${p.live ? `<a class="plink" href="${p.live}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}</div>`;
   show();
 }
 function show() {
