@@ -146,7 +146,8 @@ main { overflow-x: clip; }
 h1 { font-weight: 300; text-transform: uppercase; font-size: clamp(54px, 8.6vw, 128px); line-height: .92; letter-spacing: -.04em; margin: 26px 0 0; max-width: 9ch; }
 h1 .s { display: block; }
 h1 .s { font-size: 1.04em; }
-.lede { max-width: 50ch; color: var(--text-2); font-size: clamp(16px, 1.4vw, 18px); margin: 28px 0 0; }
+.lede { max-width: 50ch; color: var(--text); font-weight: 600; font-size: clamp(16px, 1.45vw, 19px); line-height: 1.6; margin: 28px 0 0; }
+.lede b { color: var(--gold); font-weight: 700; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 36px; }
 .link-line { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--line-2); display: inline-flex; gap: 10px; align-items: center; transition: color .2s, border-color .2s; }
 .link-line:hover { color: var(--gold); border-color: var(--gold); }
@@ -622,7 +623,7 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
   <div class="wrap">
     <div class="eyebrow">Open-source contributor &amp; competitive programmer · India</div>
     <h1>Shubham <em class="s">Kumar</em></h1>
-    <p class="lede">ICPC Regionalist and CodeChef 2-Star. I trace bugs in large codebases like Kubernetes Headlamp, OpenTelemetry, WasmEdge and ArduPilot, and I build full-stack and RAG apps that answer only from real data.</p>
+    <p class="lede"><b>ICPC Regionalist</b> and <b>CodeChef 2-Star</b>. I trace bugs in large codebases like <b>Kubernetes Headlamp</b>, <b>OpenTelemetry</b>, <b>WasmEdge</b> and <b>ArduPilot</b>, and I build <b>full-stack</b> and <b>RAG apps</b> that answer only from real data.</p>
     <div class="cta">
       <a class="link-line" href="#open-source">Explore merged work →</a>
       <a class="link-line dim" href="#projects">Featured: Dayleaf ✦</a>

@@ -78,7 +78,7 @@
       // fixed spots so the surface does not flicker
       p.dots = Array.from({ length: 5 }, (_, j) => [Math.sin(i * 7 + j * 3.1) * .55, Math.cos(i * 5 + j * 2.3) * .5, .18 + (j % 3) * .08]);
     });
-    let x, w = 0, h = 0, cx = 0, cy = 0, R = 100, k = 1, tilt = .28, hover = null, speed = 1, px = 0, py = 0, tx = 0, ty = 0, mobile = false;
+    let box = null, x, w = 0, h = 0, cx = 0, cy = 0, R = 100, k = 1, tilt = .28, hover = null, speed = 1, px = 0, py = 0, tx = 0, ty = 0, mobile = false;
     const rot = -.08;
 
     function size() {
@@ -95,7 +95,10 @@
         cx = w * .58; cy = (l.top + l.height * .55 + c.top) / 2 - r.top;
         R = Math.min(w * .64, 920); tilt = .25;
       }
-      k = clamp(R / 600, .55, 1.5);
+      k = clamp(R / 600, .55, 1.5) * (mobile ? 1.35 : 1.75);
+      // the intro paragraph: planets passing behind it fade so the text stays readable
+      const lb = lede.getBoundingClientRect();
+      box = { l: lb.left - r.left - 6, r: lb.right - r.left + 6, t: lb.top - r.top - 6, b: lb.bottom - r.top + 6 };
     }
     function place(p) {
       const r = p.f * R, ex = Math.cos(p.a) * r, ey = Math.sin(p.a) * r * tilt;
@@ -164,7 +167,8 @@
     }
     function planet(p, now) {
       const s = p.s * k * (.84 + .24 * (p.d + 1) / 2); p.size = s;
-      x.globalAlpha = .7 + .3 * (p.d + 1) / 2;
+      p.fade = p !== hover && box && p.X + s > box.l && p.X - s < box.r && p.Y + s > box.t && p.Y - s < box.b ? .28 : 1;
+      x.globalAlpha = (.7 + .3 * (p.d + 1) / 2) * p.fade;
       const dx = cx + px - p.X, dy = cy + py - p.Y, dl = Math.hypot(dx, dy) || 1, lx = dx / dl, ly = dy / dl;
       if (p === hover) {
         const g = x.createRadialGradient(p.X, p.Y, s, p.X, p.Y, s * 3.4);
@@ -187,7 +191,7 @@
       const on = p === hover, t = p.name.toUpperCase();
       x.textAlign = "center"; x.textBaseline = "top";
       x.font = `500 ${on ? 11.5 : 10.5}px ${MONO}`; x.letterSpacing = "2.5px";
-      x.globalAlpha = on ? 1 : .6 + .4 * (p.d + 1) / 2;
+      x.globalAlpha = on ? 1 : (.6 + .4 * (p.d + 1) / 2) * (p.fade ?? 1);
       if (!theme.light) { x.shadowColor = "rgba(0,0,0,.9)"; x.shadowBlur = 6; }
       x.fillStyle = on ? theme.text : (theme.light ? theme.muted : "#c9cbd8");
       p.ly = p.Y + p.size * (p.ring ? .9 : 1) + (p.ring ? 14 : 9);
