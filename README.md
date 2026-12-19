@@ -6,7 +6,9 @@ Live: https://raishubham.tech
 
 ## Structure
 
-A single static page, `index.html`, with inline CSS and JavaScript and no build step: a deep-space theme with a canvas starfield, a procedurally drawn moon, glass panels and light and dark modes. Fonts load from Google Fonts and organization logos from GitHub.
+A static page, `index.html`, with no build step: a deep-space theme with a canvas starfield, a solar-system hero whose planets link to each section, 3D skill orbits, a milestones constellation, glass panels and light and dark modes. The canvases live in `js/space.js`.
+
+Coding stats: Codeforces loads live in the browser from its public API. LeetCode and CodeChef don't accept browser requests from other sites, so `api/stats.js` (a Vercel Function) fetches both profiles on the server, and Vercel caches the answer for six hours. `js/coding.js` renders them and falls back to a dated snapshot if a site is unreachable. Fonts load from Google Fonts and organization logos from GitHub.
 
 - **Open source:** one tile per organization (logo and merged-PR count). Selecting a tile opens a panel with its pull requests. Edit the `PRS`, `ORGS` and `FEATURED` data in the script.
 - **Projects:** 3D cards built from the `PROJECTS` list, each with an illustration in `img/projects/`; selecting one opens its details.
