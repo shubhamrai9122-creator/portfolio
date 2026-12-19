@@ -279,6 +279,97 @@ h3 { font-weight: 500; font-size: 19px; line-height: 1.25; margin: 0; letter-spa
 @media (max-width: 1000px) { .proj-card.feature { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .proj-card.feature .shot { aspect-ratio: 16 / 9; min-height: 0; } .proj-card.feature { flex-direction: column; } .proj-card.feature .win { margin: 10px 10px 0; } .proj-card.feature .bd { padding: 18px 20px 20px; } }
 
+
+/* ---------- marquee ---------- */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 14px 0; margin-top: 34px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee .track { display: flex; width: max-content; gap: 34px; animation: marq 42s linear infinite; font: 500 11px var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.marquee .track span::after { content: "✦"; color: var(--gold); margin-left: 34px; }
+.marquee:hover .track { animation-play-state: paused; }
+@keyframes marq { to { transform: translateX(-50%); } }
+
+/* ---------- journey ---------- */
+.tl { position: relative; margin-top: 60px; display: grid; gap: 22px; }
+.tl::before { content: ""; position: absolute; left: 118px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(var(--gold), var(--line) 80%); }
+.tl li { list-style: none; display: grid; grid-template-columns: 100px 1fr; gap: 40px; position: relative; }
+.tl li::before { content: ""; position: absolute; left: 113px; top: 26px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); box-shadow: 0 0 12px var(--gold-soft); }
+.tl .when { font: 500 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); padding-top: 21px; text-align: right; }
+.tl article { padding: 18px 22px; }
+.tl h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.tl p { margin: 6px 0 10px; color: var(--text-2); font-size: 14.5px; }
+.tl .src { font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font: 500 10.5px var(--mono); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); }
+.tl ol { margin: 0; padding: 0; }
+@media (max-width: 700px) { .tl::before { left: 6px; } .tl li { grid-template-columns: 1fr; gap: 6px; padding-left: 28px; } .tl li::before { left: 1px; top: 4px; } .tl .when { text-align: left; padding-top: 0; } }
+
+/* ---------- github live ---------- */
+.gh { margin-top: 34px; padding: 26px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 28px; }
+.gh h4 { margin: 0 0 12px; font: 500 10.5px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.gh .who { display: flex; gap: 14px; align-items: center; }
+.gh .who img { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line-2); }
+.gh .who b { display: block; font-size: 17px; }
+.gh .who small { color: var(--muted); font-size: 12.5px; }
+.gh .nums { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 18px; }
+.gh .nums div { font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--gold); line-height: 1; }
+.gh .nums span { display: block; margin-top: 6px; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-style: normal; }
+.langbar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--line); }
+.langs { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 13px; color: var(--text-2); }
+.langs i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+.feed { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 13.5px; }
+.feed li { display: flex; justify-content: space-between; gap: 10px; color: var(--text-2); }
+.feed li a { text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feed li a:hover { color: var(--gold); }
+.feed time { flex: none; color: var(--muted); font: 11px var(--mono); }
+.live { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; color: var(--add); letter-spacing: .14em; }
+.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+.heat { grid-column: 1 / -1; }
+.heat .grid { display: grid; grid-auto-flow: column; grid-auto-columns: 11px; justify-content: start; grid-template-rows: repeat(7, 11px); gap: 3px; overflow-x: auto; padding-bottom: 4px; }
+.heat .grid i { width: 11px; height: 11px; border-radius: 3px; background: var(--line); }
+.heat .grid i[data-l="1"] { background: color-mix(in srgb, var(--gold) 45%, transparent); }
+.heat .grid i[data-l="2"] { background: color-mix(in srgb, var(--gold) 72%, transparent); }
+.heat .grid i[data-l="3"] { background: var(--gold); }
+.heat p { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 900px) { .gh { grid-template-columns: 1fr; } }
+
+/* ---------- coding ---------- */
+.cp { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 18px; margin-top: 60px; }
+.cp article { padding: 26px; }
+.cp .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.cp .hd a { font: 11px var(--mono); color: var(--muted); text-decoration: none; }
+.cp .hd a:hover { color: var(--gold); }
+.cp h3 { margin: 0; font-size: 20px; }
+.cp .big { font-family: var(--serif); font-style: italic; font-size: 64px; line-height: 1; color: var(--gold); margin-top: 18px; }
+.cp .lbl { font: 10.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.cp .row3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 20px; }
+.cp .row3 b { display: block; font-size: 22px; }
+.cp .row3 span { font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cp svg { width: 100%; height: 90px; margin-top: 18px; overflow: visible; }
+.cp p { color: var(--text-2); font-size: 14.5px; margin: 14px 0 0; }
+.cp .sync { margin-top: 14px; font: 10.5px var(--mono); color: var(--muted); }
+@media (max-width: 960px) { .cp { grid-template-columns: 1fr; } }
+
+/* ---------- leadership ---------- */
+.lead { margin-top: 60px; padding: 30px; display: grid; grid-template-columns: 220px 1fr; gap: 30px; }
+.lead .when { font: 500 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.lead .org { margin-top: 8px; color: var(--muted); font-size: 13.5px; }
+.lead h3 { margin: 0; font-size: 22px; }
+.lead ul { margin: 12px 0 16px; padding-left: 18px; color: var(--text-2); }
+@media (max-width: 760px) { .lead { grid-template-columns: 1fr; gap: 10px; } }
+
+/* ---------- contact form ---------- */
+.cform { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; gap: 12px; min-width: 0; }
+.cform .two > *, .cform label { min-width: 0; }
+.cform .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cform label { display: grid; gap: 6px; font: 10.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.cform input, .cform textarea { width: 100%; min-width: 0; font: 15px var(--sans); color: var(--text); background: transparent; border: 1px solid var(--line-2); border-radius: 12px; padding: 11px 14px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform textarea:focus { outline: none; border-color: var(--gold); }
+.cform textarea { min-height: 120px; resize: vertical; }
+.cform .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cform small { color: var(--muted); font-size: 12.5px; }
+@media (max-width: 600px) { .cform .two { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .marquee .track, .live::before { animation: none; } }
+
 /* achievements */
 .ach { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; margin-top: 60px; }
 .ach article { padding: 28px 26px; overflow: hidden; }
@@ -391,8 +482,8 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
     <li><a href="#about">About</a></li>
     <li><a href="#open-source">Open source</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#achievements">Achievements</a></li>
-    <li><a href="#skills">Skills</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#coding">Coding</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <span class="spacer"></span>
@@ -402,7 +493,7 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
 </header>
 <div class="drawer" id="drawer">
   <nav aria-label="Menu">
-    <a href="#about">About</a><a href="#open-source">Open source</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="Shubham_Kumar_Resume.pdf" target="_blank" rel="noopener">↓ Resume</a>
+    <a href="#about">About</a><a href="#journey">Journey</a><a href="#open-source">Open source</a><a href="#projects">Projects</a><a href="#coding">Coding</a><a href="#achievements">Achievements</a><a href="#leadership">Leadership</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="Shubham_Kumar_Resume.pdf" target="_blank" rel="noopener">↓ Resume</a>
   </nav>
 </div>
 
@@ -420,12 +511,13 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
     </div>
   </div>
   <figure class="quote reveal"><blockquote>Talk is cheap. <span>Show me the code.</span></blockquote><figcaption>Linus Torvalds</figcaption></figure>
+  <div class="marquee" aria-hidden="true"><div class="track"><span>Open source</span><span>ICPC Regionalist 2026</span><span>CodeChef 2★</span><span>Go · C++ · TypeScript</span><span>CNCF contributor</span><span>Full-stack MERN</span><span>RAG & LLM apps</span><span>three.js</span><span>500+ problems</span><span>Open source</span><span>ICPC Regionalist 2026</span><span>CodeChef 2★</span><span>Go · C++ · TypeScript</span><span>CNCF contributor</span><span>Full-stack MERN</span><span>RAG & LLM apps</span><span>three.js</span><span>500+ problems</span></div></div>
   <div class="wrap">
     <nav class="chapters" aria-label="Chapters">
-      <a href="#open-source"><div class="n">02</div><div class="t">Open source</div><div class="d"><span data-n="prs">35</span> merged PRs across <span data-n="orgs">19</span> organizations.</div></a>
-      <a href="#projects"><div class="n">03</div><div class="t">Selected work</div><div class="d">AI, RAG and full-stack projects, with demos.</div></a>
-      <a href="#achievements"><div class="n">04</div><div class="t">Contests</div><div class="d">ICPC Regionals, CodeChef 2-Star, 500+ problems.</div></a>
-      <a href="#contact"><div class="n">06</div><div class="t">Contact</div><div class="d">Email, GitHub, LinkedIn and coding profiles.</div></a>
+      <a href="#open-source"><div class="n">03</div><div class="t">Open source</div><div class="d"><span data-n="prs">35</span> merged PRs across <span data-n="orgs">19</span> organizations.</div></a>
+      <a href="#projects"><div class="n">04</div><div class="t">Selected work</div><div class="d">AI, RAG and full-stack projects, with demos.</div></a>
+      <a href="#coding"><div class="n">05</div><div class="t">Contests</div><div class="d">ICPC Regionals, CodeChef 2-Star, 500+ problems.</div></a>
+      <a href="#contact"><div class="n">09</div><div class="t">Contact</div><div class="d">Email, GitHub, LinkedIn and coding profiles.</div></a>
     </nav>
   </div>
 </section>
@@ -462,9 +554,26 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
   </div>
 </section>
 
+
+<section class="block" id="journey">
+  <div class="wrap">
+    <div class="kick reveal">02 — Journey</div>
+    <h2 class="reveal">The path <em class="s">so far.</em></h2>
+    <p class="sub reveal">Each stop is dated from my resume or my GitHub history.</p>
+    <ol class="tl">
+<li><div class="when">Aug 2025</div><article class="glass reveal"><h3>B.Tech CSE begins</h3><p>Started Computer Science at Hi-Tech Institute of Technology (Mirai School of Technology), Ghaziabad, and opened my GitHub account.</p><div class="tags"><span>C++</span><span>DSA</span></div><div class="src" style="margin-top:10px">source: Resume · GitHub</div></article></li>
+<li><div class="when">2025</div><article class="glass reveal"><h3>Kaizen Tech Coding Club</h3><p>Joined the college coding club; our team later won the inter-college War of Clubs.</p><div class="tags"><span>Teamwork</span><span>Contests</span></div><div class="src" style="margin-top:10px">source: Resume</div></article></li>
+<li><div class="when">2026</div><article class="glass reveal"><h3>ICPC Regionalist</h3><p>Qualified for the ICPC Kanpur Regional with Team HariAnanta, and reached a 2-Star CodeChef rating (max 1400).</p><div class="tags"><span>C++</span><span>Algorithms</span></div><div class="src" style="margin-top:10px">source: Resume</div></article></li>
+<li><div class="when">Oct 2026</div><article class="glass reveal"><h3>First merged open-source PRs</h3><p>ArduPilot, freeCodeCamp, MaterialX, Node-RED, Tekton CLI and Sugar Labs Music Blocks merged my first fixes.</p><div class="tags"><span>C++</span><span>JavaScript</span><span>Go</span></div><div class="src" style="margin-top:10px">source: GitHub PRs</div></article></li>
+<li><div class="when">Nov 2026</div><article class="glass reveal"><h3>CNCF-scale fixes</h3><p>Merged work in Kubernetes Headlamp (+2,559 lines), WasmEdge's LLVM backend and OpenTelemetry.</p><div class="tags"><span>Go</span><span>Kubernetes</span><span>LLVM</span></div><div class="src" style="margin-top:10px">source: GitHub PRs</div></article></li>
+<li><div class="when">Dec 2026</div><article class="glass reveal"><h3>Dayleaf, AI wellness journal</h3><p>Shipped an AI wellness journal with a Gemini coach in English and Hindi and three.js scenes.</p><div class="tags"><span>React</span><span>three.js</span><span>Gemini</span></div><div class="src" style="margin-top:10px">source: GitHub · Vercel</div></article></li>
+    </ol>
+  </div>
+</section>
+
 <section class="block" id="open-source">
   <div class="wrap">
-    <div class="kick reveal">02 — Open source</div>
+    <div class="kick reveal">03 — Open source</div>
     <h2 class="reveal">Merged in <em class="s"><span data-n="orgs">19</span> orbits.</em></h2>
     <p class="sub reveal">Each tile is an organization that merged my work. Select one to see its pull requests.</p>
     <div class="os-top">
@@ -473,13 +582,25 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
       <div class="glass reveal"><div class="big">+2,559<i> lines</i></div><p>in a single Headlamp PR: OIDC secrets read from files</p></div>
     </div>
     <div class="org-wall" id="org-wall"></div>
+
+    <div class="glass gh reveal" id="gh-live">
+      <div>
+        <h4>github.com/shubhamrai9122-creator</h4>
+        <div class="who"><img id="gh-av" src="https://avatars.githubusercontent.com/shubhamrai9122-creator?s=112" alt="" width="56" height="56" loading="lazy"><div><b>Shubham Kumar</b><small id="gh-since">on GitHub since Aug 2025</small></div></div>
+        <div class="nums"><div id="gh-repos">–<span>repositories</span></div><div><span data-n="prs">35</span><span>merged upstream</span></div><div id="gh-fol">–<span>followers</span></div></div>
+        <a class="pill" style="margin-top:18px" href="https://github.com/shubhamrai9122-creator" target="_blank" rel="noopener">Follow on GitHub ↗</a>
+      </div>
+      <div><h4>Most-used languages</h4><div class="langbar" id="gh-bar"></div><ul class="langs" id="gh-langs"><li>Loading…</li></ul></div>
+      <div><h4>Recent activity<span class="live">live</span></h4><ul class="feed" id="gh-feed"><li>Loading…</li></ul></div>
+      <div class="heat"><h4>Merged pull requests by day</h4><div class="grid" id="heat" role="img" aria-label="Calendar of merged pull requests"></div><p id="heat-cap"></p></div>
+    </div>
     <p class="note">Taken from GitHub on 28 Nov 2026. Another 35 pull requests are open and in review, including work in Hyperledger Fabric, Meshery, GraphQL and Checkstyle.</p>
   </div>
 </section>
 
 <section class="block" id="projects">
   <div class="wrap">
-    <div class="kick reveal">03 — Selected work</div>
+    <div class="kick reveal">04 — Selected work</div>
     <div class="head-row">
       <div>
         <h2 class="reveal">Things I've <em class="s">built.</em></h2>
@@ -495,9 +616,37 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
   </div>
 </section>
 
+
+<section class="block" id="coding">
+  <div class="wrap">
+    <div class="kick reveal">05 — Competitive programming</div>
+    <h2 class="reveal">Problems pulled <em class="s">into orbit.</em></h2>
+    <p class="sub reveal">C++ is my contest language. Codeforces numbers load live from its public API; every card links to its profile.</p>
+    <div class="cp">
+      <article class="glass reveal" id="cf">
+        <div class="hd"><h3>Codeforces</h3><a href="https://codeforces.com/profile/shubhamrai9122" target="_blank" rel="noopener">@shubhamrai9122 ↗</a></div>
+        <div class="big" id="cf-rating">–</div><div class="lbl" id="cf-rank">current rating</div>
+        <div class="row3"><div><b id="cf-max">–</b><span>max rating</span></div><div><b id="cf-contests">–</b><span>rated contests</span></div><div><b id="cf-solved">–</b><span>problems solved</span></div></div>
+        <svg id="cf-chart" viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label="Codeforces rating history"></svg>
+        <div class="sync" id="cf-sync">Loading live data…</div>
+      </article>
+      <article class="glass reveal">
+        <div class="hd"><h3>CodeChef</h3><a href="https://www.codechef.com/users/pure_frost_82" target="_blank" rel="noopener">@pure_frost_82 ↗</a></div>
+        <div class="big">2★</div><div class="lbl">max rating 1400</div>
+        <p>Rated contests on CodeChef, with C++ as the contest language.</p>
+      </article>
+      <article class="glass reveal">
+        <div class="hd"><h3>ICPC</h3><span class="lbl" style="margin:0">2026</span></div>
+        <div class="big">500<span style="font-size:.5em">+</span></div><div class="lbl">problems across platforms</div>
+        <p>Qualified for the Kanpur Regional with Team HariAnanta. Practice on CodeChef, Codeforces, LeetCode and CSES.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="achievements">
   <div class="wrap">
-    <div class="kick reveal">04 — Achievements</div>
+    <div class="kick reveal">06 — Achievements</div>
     <h2 class="reveal">Contests <em class="s">&amp; clubs.</em></h2>
     <div class="ach">
       <article class="glass reveal"><span class="ring"></span><div class="big">ICPC</div><h3>Regionalist 2026</h3><p>Qualified for the ICPC Kanpur Regional with Team HariAnanta.</p></article>
@@ -507,9 +656,29 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
   </div>
 </section>
 
+
+<section class="block" id="leadership">
+  <div class="wrap">
+    <div class="kick reveal">07 — Leadership</div>
+    <h2 class="reveal">Clubs, teams, <em class="s">logged.</em></h2>
+    <article class="glass lead reveal">
+      <div><div class="when">2025 – present</div><div class="org">Hi-Tech Institute of Technology, Ghaziabad</div></div>
+      <div>
+        <h3>Member, Kaizen Tech Coding Club</h3>
+        <ul>
+          <li>Took part in club coding events and collaborative technical initiatives.</li>
+          <li>Contributed to the club's win at the inter-college War of Clubs.</li>
+          <li>Competed at the ICPC Kanpur Regional 2026 as part of Team HariAnanta.</li>
+        </ul>
+        <div class="tags"><span>Teamwork</span><span>Competitive programming</span><span>Events</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section class="block" id="skills">
   <div class="wrap">
-    <div class="kick reveal">05 — Technical stack</div>
+    <div class="kick reveal">08 — Technical stack</div>
     <h2 class="reveal">Tools I keep <em class="s">in orbit.</em></h2>
     <div class="skills-wrap">
       <div class="orbits reveal" aria-hidden="true">
@@ -532,7 +701,7 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
 <section class="contact" id="contact">
   <div class="planet" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="kick reveal">06 — Contact</div>
+    <div class="kick reveal">09 — Contact</div>
     <h2 class="reveal">Got a bug worth <em class="s">chasing?</em></h2>
     <p class="sub reveal">An internship, an open-source issue or an idea that needs a bit of AI: I'd love to hear about it.</p>
     <div class="contact-grid">
@@ -543,6 +712,11 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
           <a class="pill gold" href="mailto:shubhamrai9122@gmail.com">✉ Email me</a>
           <a class="pill" href="Shubham_Kumar_Resume.pdf" target="_blank" rel="noopener">↓ Resume</a>
         </div>
+        <form class="cform" id="cform" novalidate>
+          <div class="two"><label>Your name<input name="name" required autocomplete="name"></label><label>Your email<input name="email" type="email" required autocomplete="email"></label></div>
+          <label>Message<textarea name="msg" required placeholder="An internship, an issue, an idea…"></textarea></label>
+          <div class="foot"><small id="cform-note">Opens your email app with the message ready to send.</small><button class="pill gold" type="submit">Send a signal ↗</button></div>
+        </form>
       </div>
       <div class="links">
         <a class="glass reveal" href="https://github.com/shubhamrai9122-creator" target="_blank" rel="noopener"><div><div class="k">GitHub</div><div class="v">shubhamrai9122-creator</div></div><span class="arr">↗</span></a>
@@ -995,6 +1169,67 @@ toggle.addEventListener("click", () => {
   syncToggle();
 });
 syncToggle();
+
+/* ---------- live data ---------- */
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? m + "m ago" : m < 1440 ? Math.round(m / 60) + "h ago" : Math.round(m / 1440) + "d ago"; };
+const LCOL = { JavaScript: "#f1e05a", TypeScript: "#3178c6", Python: "#3572a5", HTML: "#e34c26", CSS: "#663399", "C++": "#f34b7d", Go: "#00add8", Java: "#b07219", EJS: "#a91e50", Dart: "#00b4ab" };
+(async () => {
+  const U = "shubhamrai9122-creator", api = "https://api.github.com/users/" + U;
+  try {
+    const [u, repos, ev] = await Promise.all([fetch(api).then(r => r.json()), fetch(api + "/repos?per_page=100&type=owner").then(r => r.json()), fetch(api + "/events/public?per_page=30").then(r => r.json())]);
+    if (u.public_repos != null) { document.getElementById("gh-repos").firstChild.textContent = u.public_repos; document.getElementById("gh-fol").firstChild.textContent = u.followers; }
+    if (Array.isArray(repos)) {
+      const c = {}; repos.filter(r => !r.fork && r.language).forEach(r => c[r.language] = (c[r.language] || 0) + 1);
+      const tot = Object.values(c).reduce((a, b) => a + b, 0), top = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      document.getElementById("gh-bar").innerHTML = top.map(([l, n]) => `<span style="width:${n / tot * 100}%;background:${LCOL[l] || "#888"}"></span>`).join("");
+      document.getElementById("gh-langs").innerHTML = top.map(([l, n]) => `<li><i style="background:${LCOL[l] || "#888"}"></i>${esc(l)} <span style="color:var(--muted)">${Math.round(n / tot * 100)}%</span></li>`).join("") + `<li style="grid-column:1/-1;font-size:11.5px;color:var(--muted)">by primary language of original repos</li>`;
+    }
+    if (Array.isArray(ev)) {
+      const verb = { PushEvent: "Pushed to", PullRequestEvent: "Pull request in", CreateEvent: "Created", IssuesEvent: "Issue in", IssueCommentEvent: "Commented in", PullRequestReviewEvent: "Reviewed in", WatchEvent: "Starred", ForkEvent: "Forked" };
+      const rows = ev.filter(e => verb[e.type]).slice(0, 6);
+      document.getElementById("gh-feed").innerHTML = rows.length ? rows.map(e => `<li><a href="https://github.com/${esc(e.repo.name)}" target="_blank" rel="noopener">${verb[e.type]} ${esc(e.repo.name.split("/")[1])}</a><time>${ago(Date.parse(e.created_at))}</time></li>`).join("") : "<li>No public activity this week.</li>";
+    }
+  } catch { document.getElementById("gh-feed").innerHTML = "<li>GitHub is unreachable right now.</li>"; }
+})();
+(() => {
+  const by = {}; PRS.forEach(p => by[p.date] = (by[p.date] || 0) + 1);
+  const ds = PRS.map(p => p.date).sort(), start = new Date(ds[0] + "T00:00:00Z"), end = new Date(ds[ds.length - 1] + "T00:00:00Z");
+  start.setUTCDate(start.getUTCDate() - start.getUTCDay());
+  let h = "", days = 0;
+  for (let d = new Date(start); d <= end || d.getUTCDay() !== 0; d.setUTCDate(d.getUTCDate() + 1)) {
+    const k = d.toISOString().slice(0, 10), n = by[k] || 0; days += n ? 1 : 0;
+    h += `<i data-l="${Math.min(n, 3)}" title="${k}: ${n} merged"></i>`;
+  }
+  document.getElementById("heat").innerHTML = h;
+  document.getElementById("heat-cap").textContent = `${PRS.length} merged pull requests on ${days} days, ${ds[0]} to ${ds[ds.length - 1]}`;
+})();
+(async () => {
+  const H = "shubhamrai9122", base = "https://codeforces.com/api/";
+  try {
+    const [info, rating, st] = await Promise.all(["user.info?handles=" + H, "user.rating?handle=" + H, "user.status?handle=" + H].map(q => fetch(base + q).then(r => r.json())));
+    const u = info.result[0], r = rating.result;
+    document.getElementById("cf-rating").textContent = u.rating ?? "–";
+    document.getElementById("cf-rank").textContent = (u.rank || "unrated") + " · current rating";
+    document.getElementById("cf-max").textContent = u.maxRating ?? "–";
+    document.getElementById("cf-contests").textContent = r.length;
+    document.getElementById("cf-solved").textContent = new Set(st.result.filter(s => s.verdict === "OK").map(s => s.problem.contestId + s.problem.index)).size;
+    if (r.length > 1) {
+      const v = r.map(x => x.newRating), lo = Math.min(...v) - 20, hi = Math.max(...v) + 20;
+      const pts = v.map((y, i) => [i / (v.length - 1) * 300, 90 - (y - lo) / (hi - lo) * 90]);
+      const line = pts.map(p => p.map(n => n.toFixed(1)).join(",")).join(" ");
+      document.getElementById("cf-chart").innerHTML = `<polygon points="0,90 ${line} 300,90" fill="var(--gold-soft)" opacity=".5"/><polyline points="${line}" fill="none" stroke="var(--gold)" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+    }
+    document.getElementById("cf-sync").textContent = "Live from the Codeforces API";
+  } catch { document.getElementById("cf-sync").innerHTML = 'Codeforces is unreachable right now. <a href="https://codeforces.com/profile/shubhamrai9122" target="_blank" rel="noopener">See the profile ↗</a>'; }
+})();
+document.getElementById("cform").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, note = document.getElementById("cform-note");
+  if (!f.reportValidity()) return;
+  const sub = "Hello from " + f.name.value.trim(), body = f.msg.value.trim() + "\n\n— " + f.name.value.trim() + " (" + f.email.value.trim() + ")";
+  location.href = "mailto:shubhamrai9122@gmail.com?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body);
+  note.textContent = "Your email app should open now. If it doesn't, write to shubhamrai9122@gmail.com.";
+});
 </script>
 </body>
 </html>
