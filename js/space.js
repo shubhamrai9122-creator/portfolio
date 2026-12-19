@@ -51,35 +51,51 @@
   };
 
   // =====================================================================
-  // 1. Solar-system hero: every planet is a section of the page.
+  // 1. Solar-system hero: a bright sun behind the name, every planet a section.
   // =====================================================================
   (function solar() {
     const cv = document.getElementById("solar"), anchor = document.getElementById("solar-anchor");
-    if (!cv || !anchor) return;
-    const hero = cv.closest(".hero");
+    if (!cv) return;
+    const hero = cv.closest(".hero"), lede = hero.querySelector(".lede");
+    const TAU = Math.PI * 2;
+    // Each planet is a section. `look` picks a surface: rocky spots, gas bands, or an ocean world.
     const P = [
-      { id: "about", name: "Profile", note: "Who I am", c: "#a9b8d6", s: 5 },
-      { id: "journey", name: "Journey", note: "The path so far", c: "#e9a46c", s: 6 },
-      { id: "open-source", name: "Open source", note: PRS.length + " merged PRs", c: "#74c7a5", s: 8.5, moon: true },
-      { id: "projects", name: "Projects", note: "Things I've built", c: "#d9b46a", s: 9.5, ring: true },
-      { id: "coding", name: "Coding", note: "LeetCode · CF · CodeChef", c: "#e47c68", s: 7.5 },
-      { id: "achievements", name: "Milestones", note: "Contests & wins", c: "#b6a1f2", s: 6.5 },
-      { id: "leadership", name: "Leadership", note: "Kaizen Tech", c: "#6fb0e6", s: 5.5 },
-      { id: "skills", name: "Skills", note: "Every tool, in orbit", c: "#8fd3d6", s: 8.5, ring: true },
-      { id: "contact", name: "Contact", note: "Send a signal", c: "#f2cf8f", s: 6 },
+      { id: "about", name: "Profile", note: "Who I am", c: "#9aa6b8", s: 8, look: "rock", spot: "#6f7a8c" },
+      { id: "journey", name: "Journey", note: "The path so far", c: "#c9744c", s: 9.5, look: "rock", spot: "#8f4a2e" },
+      { id: "open-source", name: "Open source", note: PRS.length + " merged PRs", c: "#3f7fc4", s: 12, look: "ocean", spot: "#5aa469", moon: true },
+      { id: "projects", name: "Projects", note: "Things I've built", c: "#d8b38a", s: 19, look: "gas", bands: ["#ecd5b0", "#b98a5e", "#f1e1c6", "#a8754b", "#e3c69e", "#c99b6c"] },
+      { id: "coding", name: "Coding", note: "LeetCode · CF · CodeChef", c: "#e06a4e", s: 11, look: "gas", bands: ["#f08a6a", "#c4513a", "#ee9a7c", "#b84a34"] },
+      { id: "achievements", name: "Milestones", note: "Contests & wins", c: "#9d8cf0", s: 10, look: "rock", spot: "#7565cf" },
+      { id: "leadership", name: "Leadership", note: "Kaizen Tech", c: "#4d7fe0", s: 13, look: "gas", bands: ["#5b8ef0", "#3e6dcc", "#6a9bf4", "#4a7ad8"] },
+      { id: "skills", name: "Skills", note: "Every tool, in orbit", c: "#e3cc94", s: 15, look: "gas", bands: ["#efdcae", "#cdb277", "#f3e4bf", "#c2a56a"], ring: "#d9c38f" },
+      { id: "contact", name: "Contact", note: "Send a signal", c: "#8fd3d6", s: 11, look: "gas", bands: ["#a6e0e2", "#7fc6ca", "#b5e7e8"], ring: "#9fd6d8", thinRing: true },
     ];
     const n = P.length;
-    P.forEach((p, i) => { p.f = .2 + .8 * i / (n - 1); p.a = i * 2.4 + .9; p.w = .00019 / Math.pow(p.f / .2, 1.05); });
-    let x, w = 0, h = 0, cx = 0, cy = 0, R = 100, k = 1, tilt = .34, hover = null, speed = 1, px = 0, py = 0, tx = 0, ty = 0;
-    const rot = -.13;
+    P.forEach((p, i) => {
+      p.f = .17 + .83 * Math.pow(i / (n - 1), .92);
+      p.a = i * 2.4 + .9;
+      p.w = .00016 / Math.pow(p.f / .17, 1.05);
+      // fixed spots so the surface does not flicker
+      p.dots = Array.from({ length: 5 }, (_, j) => [Math.sin(i * 7 + j * 3.1) * .55, Math.cos(i * 5 + j * 2.3) * .5, .18 + (j % 3) * .08]);
+    });
+    let x, w = 0, h = 0, cx = 0, cy = 0, R = 100, k = 1, tilt = .28, hover = null, speed = 1, px = 0, py = 0, tx = 0, ty = 0, mobile = false;
+    const rot = -.08;
 
     function size() {
-      const r = hero.getBoundingClientRect(), a = anchor.getBoundingClientRect();
+      const r = hero.getBoundingClientRect();
       w = r.width; h = r.height; x = fitCanvas(cv, w, h);
-      cx = a.left - r.left + a.width / 2; cy = a.top - r.top + a.height / 2;
-      R = Math.max(80, Math.min(a.width / 2 - 14, a.height * 1.25));
-      tilt = w < 700 ? .42 : .37;
-      k = clamp(R / 300, .62, 1.15) * 1.45;
+      mobile = !!(anchor && anchor.offsetParent);
+      if (mobile) {
+        const a = anchor.getBoundingClientRect();
+        cx = a.left - r.left + a.width / 2; cy = a.top - r.top + a.height / 2;
+        R = w * .64; tilt = .36;
+      } else {
+        const l = lede.getBoundingClientRect();
+        const c = hero.querySelector('.cta').getBoundingClientRect();
+        cx = w * .58; cy = (l.top + l.height * .55 + c.top) / 2 - r.top;
+        R = Math.min(w * .64, 920); tilt = .25;
+      }
+      k = clamp(R / 600, .55, 1.5);
     }
     function place(p) {
       const r = p.f * R, ex = Math.cos(p.a) * r, ey = Math.sin(p.a) * r * tilt;
@@ -88,58 +104,105 @@
       p.d = Math.sin(p.a);
     }
     function sun(sx, sy, now) {
-      const s = Math.max(13, R * .07) * (1 + .025 * Math.sin(now / 700));
-      let g = x.createRadialGradient(sx, sy, 0, sx, sy, s * 3.4);
-      g.addColorStop(0, "rgba(255,236,190,.9)"); g.addColorStop(.3, theme.light ? "rgba(240,170,70,.4)" : "rgba(255,196,110,.33)"); g.addColorStop(1, "rgba(255,170,80,0)");
-      x.fillStyle = g; x.beginPath(); x.arc(sx, sy, s * 3.4, 0, 6.2832); x.fill();
-      g = x.createRadialGradient(sx - s * .3, sy - s * .3, s * .1, sx, sy, s);
-      g.addColorStop(0, "#fffaf0"); g.addColorStop(.55, "#ffd98a"); g.addColorStop(1, "#f0a640");
-      x.fillStyle = g; x.beginPath(); x.arc(sx, sy, s, 0, 6.2832); x.fill();
+      const s = clamp(R * .075, 22, 66) * (1 + .02 * Math.sin(now / 800));
+      const L = theme.light;
+      // wide bloom
+      let g = x.createRadialGradient(sx, sy, 0, sx, sy, s * 9);
+      g.addColorStop(0, L ? "rgba(255,190,90,.45)" : "rgba(255,214,150,.42)");
+      g.addColorStop(.18, L ? "rgba(255,180,80,.18)" : "rgba(255,190,110,.16)");
+      g.addColorStop(1, "rgba(255,170,80,0)");
+      x.fillStyle = g; x.beginPath(); x.arc(sx, sy, s * 9, 0, TAU); x.fill();
+      // anamorphic streak
+      x.save(); x.translate(sx, sy); x.scale(1, .045);
+      g = x.createRadialGradient(0, 0, 0, 0, 0, s * 10);
+      g.addColorStop(0, "rgba(255,238,205,.55)"); g.addColorStop(1, "rgba(255,220,170,0)");
+      x.fillStyle = g; x.beginPath(); x.arc(0, 0, s * 10, 0, TAU); x.fill(); x.restore();
+      // soft rays, turning slowly
+      x.save(); x.translate(sx, sy); x.rotate(now / 40000);
+      for (let i = 0; i < 12; i++) {
+        x.rotate(TAU / 12);
+        const len = s * (2.4 + (i % 3) * .9);
+        g = x.createLinearGradient(0, 0, len, 0);
+        g.addColorStop(0, "rgba(255,236,200,.22)"); g.addColorStop(1, "rgba(255,236,200,0)");
+        x.fillStyle = g; x.beginPath(); x.moveTo(0, -s * .12); x.lineTo(len, 0); x.lineTo(0, s * .12); x.fill();
+      }
+      x.restore();
+      // corona and core
+      g = x.createRadialGradient(sx, sy, s * .6, sx, sy, s * 2.2);
+      g.addColorStop(0, "rgba(255,246,225,.95)"); g.addColorStop(.35, "rgba(255,214,140,.45)"); g.addColorStop(1, "rgba(255,190,100,0)");
+      x.fillStyle = g; x.beginPath(); x.arc(sx, sy, s * 2.2, 0, TAU); x.fill();
+      g = x.createRadialGradient(sx - s * .25, sy - s * .25, s * .1, sx, sy, s);
+      g.addColorStop(0, "#ffffff"); g.addColorStop(.6, "#fff4d6"); g.addColorStop(1, "#ffd27a");
+      x.fillStyle = g; x.beginPath(); x.arc(sx, sy, s, 0, TAU); x.fill();
+      sun.r = s;
     }
     function ring(p, s, a0, a1) {
-      x.beginPath(); x.ellipse(p.X, p.Y, s * 2.1, s * .6, -.32, a0, a1);
-      x.strokeStyle = rgba(p.c, .8); x.lineWidth = 1.6; x.stroke();
+      x.beginPath(); x.ellipse(p.X, p.Y, s * 2.15, s * .62, -.32, a0, a1);
+      x.strokeStyle = rgba(p.ring, p.thinRing ? .55 : .75); x.lineWidth = p.thinRing ? 1.2 : Math.max(2, s * .22); x.stroke();
+      if (!p.thinRing) { x.beginPath(); x.ellipse(p.X, p.Y, s * 1.7, s * .48, -.32, a0, a1); x.strokeStyle = rgba(p.ring, .4); x.lineWidth = Math.max(1, s * .1); x.stroke(); }
+    }
+    function surface(p, s, lx, ly) {
+      const X = p.X, Y = p.Y;
+      x.save(); x.beginPath(); x.arc(X, Y, s, 0, TAU); x.clip();
+      x.fillStyle = p.c; x.fillRect(X - s, Y - s, 2 * s, 2 * s);
+      if (p.bands) {
+        const b = p.bands, bh = 2 * s / b.length;
+        b.forEach((c, i) => { x.fillStyle = c; x.globalAlpha *= 1; x.fillRect(X - s, Y - s + i * bh + bh * .15, 2 * s, bh * .7); });
+      } else {
+        x.fillStyle = p.spot;
+        p.dots.forEach(([dx, dy, r]) => { x.beginPath(); x.arc(X + dx * s, Y + dy * s, r * s * (p.look === "ocean" ? 1.6 : 1), 0, TAU); x.fill(); });
+      }
+      // light from the sun, night side away from it
+      const g = x.createRadialGradient(X + lx * s * .5, Y + ly * s * .5, s * .05, X + lx * s * .15, Y + ly * s * .15, s * 1.55);
+      g.addColorStop(0, "rgba(255,255,255,.38)"); g.addColorStop(.3, "rgba(255,255,255,0)");
+      g.addColorStop(.62, "rgba(0,0,0,.3)"); g.addColorStop(1, "rgba(0,0,0,.88)");
+      x.fillStyle = g; x.fillRect(X - s, Y - s, 2 * s, 2 * s);
+      x.restore();
+      // thin lit rim
+      x.beginPath(); x.arc(X, Y, s, Math.atan2(ly, lx) - 1.1, Math.atan2(ly, lx) + 1.1);
+      x.strokeStyle = "rgba(255,240,210,.35)"; x.lineWidth = 1; x.stroke();
     }
     function planet(p, now) {
-      const s = p.s * k * (.86 + .2 * (p.d + 1) / 2); p.size = s;
-      x.globalAlpha = .62 + .38 * (p.d + 1) / 2;
-      const dx = cx + px - p.X, dy = cy + py - p.Y, dl = Math.hypot(dx, dy) || 1;
+      const s = p.s * k * (.84 + .24 * (p.d + 1) / 2); p.size = s;
+      x.globalAlpha = .7 + .3 * (p.d + 1) / 2;
+      const dx = cx + px - p.X, dy = cy + py - p.Y, dl = Math.hypot(dx, dy) || 1, lx = dx / dl, ly = dy / dl;
       if (p === hover) {
-        const g = x.createRadialGradient(p.X, p.Y, s, p.X, p.Y, s * 4);
-        g.addColorStop(0, rgba(p.c, .35)); g.addColorStop(1, rgba(p.c, 0));
-        x.fillStyle = g; x.beginPath(); x.arc(p.X, p.Y, s * 4, 0, 6.2832); x.fill();
+        const g = x.createRadialGradient(p.X, p.Y, s, p.X, p.Y, s * 3.4);
+        g.addColorStop(0, rgba(p.c, .38)); g.addColorStop(1, rgba(p.c, 0));
+        x.fillStyle = g; x.beginPath(); x.arc(p.X, p.Y, s * 3.4, 0, TAU); x.fill();
       }
-      if (p.ring) ring(p, s, Math.PI, 2 * Math.PI);
-      sphere(x, p.X, p.Y, s, p.c, dx / dl, dy / dl);
+      if (p.ring) ring(p, s, Math.PI, TAU);
+      surface(p, s, lx, ly);
       if (p.ring) ring(p, s, 0, Math.PI);
       if (p.moon) {
-        const m = now * .0016, mx = p.X + Math.cos(m) * s * 2, my = p.Y + Math.sin(m) * s * .7;
-        x.fillStyle = theme.light ? "#8a8b98" : "#c9cad6"; x.beginPath(); x.arc(mx, my, Math.max(1.6, s * .26), 0, 6.2832); x.fill();
+        const m = now * .0012, mx = p.X + Math.cos(m) * s * 2.1, my = p.Y + Math.sin(m) * s * .75, mr = Math.max(2, s * .24);
+        const g = x.createRadialGradient(mx + lx * mr * .4, my + ly * mr * .4, 0, mx, my, mr);
+        g.addColorStop(0, "#e6e6ee"); g.addColorStop(1, "#5d5f6c");
+        x.fillStyle = g; x.beginPath(); x.arc(mx, my, mr, 0, TAU); x.fill();
       }
-      if (p === hover) { x.strokeStyle = rgba(theme.gold, .95); x.lineWidth = 1.2; x.beginPath(); x.arc(p.X, p.Y, s + 6, 0, 6.2832); x.stroke(); }
+      if (p === hover) { x.strokeStyle = rgba(theme.gold, .95); x.lineWidth = 1.2; x.beginPath(); x.arc(p.X, p.Y, s + 7, 0, TAU); x.stroke(); }
       x.globalAlpha = 1;
     }
     function label(p) {
       const on = p === hover, t = p.name.toUpperCase();
       x.textAlign = "center"; x.textBaseline = "top";
-      x.font = `500 ${on ? 10.5 : 9.5}px ${MONO}`; x.letterSpacing = "2px";
-      x.globalAlpha = on ? 1 : .55 + .45 * (p.d + 1) / 2;
-      x.fillStyle = on ? theme.text : theme.muted;
-      p.ly = p.Y + p.size + (p.ring ? 10 : 7);
-      x.fillText(t, p.X, p.ly); p.lw = x.measureText(t).width;
-      if (on) { x.font = `400 10px ${MONO}`; x.letterSpacing = "1px"; x.fillStyle = theme.gold; x.fillText(p.note + " →", p.X, p.ly + 15); }
-      x.globalAlpha = 1; x.letterSpacing = "0px";
+      x.font = `500 ${on ? 11.5 : 10.5}px ${MONO}`; x.letterSpacing = "2.5px";
+      x.globalAlpha = on ? 1 : .6 + .4 * (p.d + 1) / 2;
+      if (!theme.light) { x.shadowColor = "rgba(0,0,0,.9)"; x.shadowBlur = 6; }
+      x.fillStyle = on ? theme.text : (theme.light ? theme.muted : "#c9cbd8");
+      p.ly = p.Y + p.size * (p.ring ? .9 : 1) + (p.ring ? 14 : 9);
+      p.lw = x.measureText(t).width; p.lx = clamp(p.X, p.lw / 2 + 10, w - p.lw / 2 - 10);
+      x.fillText(t, p.lx, p.ly);
+      if (on) { x.font = `400 10.5px ${MONO}`; x.letterSpacing = "1px"; x.fillStyle = theme.gold; const nt = p.note + " →", nw = x.measureText(nt).width; x.fillText(nt, clamp(p.X, nw / 2 + 10, w - nw / 2 - 10), p.ly + 16); }
+      x.shadowBlur = 0; x.shadowColor = "transparent"; x.globalAlpha = 1; x.letterSpacing = "0px";
     }
     function draw(now = performance.now()) {
       if (!x) return;
       x.clearRect(0, 0, w, h);
       const sx = cx + px, sy = cy + py;
-      const g = x.createRadialGradient(sx, sy, 0, sx, sy, R * .8);
-      g.addColorStop(0, theme.light ? "rgba(240,170,60,.22)" : "rgba(255,196,110,.2)"); g.addColorStop(.4, "rgba(255,180,90,.05)"); g.addColorStop(1, "rgba(255,180,90,0)");
-      x.fillStyle = g; x.fillRect(sx - R, sy - R, 2 * R, 2 * R);
       for (const p of P) {
-        x.beginPath(); x.ellipse(sx, sy, p.f * R, p.f * R * tilt, rot, 0, 6.2832);
-        x.strokeStyle = p === hover ? rgba(theme.gold, .75) : rgba(theme.text, theme.light ? .17 : .11);
+        x.beginPath(); x.ellipse(sx, sy, p.f * R, p.f * R * tilt, rot, 0, TAU);
+        x.strokeStyle = p === hover ? rgba(theme.gold, .7) : rgba(theme.text, theme.light ? .16 : .1);
         x.lineWidth = p === hover ? 1.3 : 1; x.stroke();
       }
       P.forEach(place);
@@ -154,8 +217,10 @@
       let best = null, bd = Infinity;
       for (const p of P) {
         const dd = Math.hypot(mx - p.X, my - p.Y);
-        const inLabel = p.lw && Math.abs(mx - p.X) < p.lw / 2 + 4 && my > p.ly - 3 && my < p.ly + 15;
-        if ((dd < p.size + slop || inLabel) && dd + (p.d < 0 ? 20 : 0) < bd) { best = p; bd = dd; }
+        // a planet behind the sun cannot be picked through it
+        if (p.d < 0 && Math.hypot(p.X - cx - px, p.Y - cy - py) < (sun.r || 30)) continue;
+        const inLabel = p.lw && Math.abs(mx - p.lx) < p.lw / 2 + 4 && my > p.ly - 3 && my < p.ly + 16;
+        if ((dd < p.size + slop || inLabel) && dd < bd) { best = p; bd = dd; }
       }
       return best;
     }
@@ -168,7 +233,7 @@
     const refresh = () => still ? draw() : kick();
     redraws.push(refresh);
     hero.addEventListener("pointermove", e => {
-      if (e.pointerType === "mouse" && !still) { tx = (e.clientX / innerWidth - .5) * -16; ty = (e.clientY / innerHeight - .5) * -10; }
+      if (e.pointerType === "mouse" && !still) { tx = (e.clientX / innerWidth - .5) * -18; ty = (e.clientY / innerHeight - .5) * -10; }
       if (e.pointerType !== "mouse") return;
       const p = e.target.closest("a, button") ? null : hit(e.clientX, e.clientY, 8);
       if (p !== hover) { hover = p; hero.classList.toggle("on-planet", !!p); refresh(); }

@@ -181,11 +181,12 @@ h1 .s { font-size: 1.04em; }
 /* ---------- solar system ---------- */
 #solar { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; }
 .hero.on-planet { cursor: pointer; }
-.solar-anchor { position: absolute; right: 0; top: -40px; width: min(52vw, 660px); aspect-ratio: 1.25; pointer-events: none; }
+.solar-anchor { display: none; pointer-events: none; }
+:root:not([data-theme="light"]) .hero .eyebrow, :root:not([data-theme="light"]) .hero h1, :root:not([data-theme="light"]) .hero .lede, :root:not([data-theme="light"]) .hero .cta, :root:not([data-theme="light"]) .solar-hint { text-shadow: 0 1px 2px rgba(3,4,11,.9), 0 0 26px rgba(3,4,11,.85); }
 .solar-hint { margin-top: 26px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; color: var(--muted); display: flex; align-items: center; gap: 10px; }
 .solar-hint::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--gold); box-shadow: 0 0 10px var(--gold-soft); }
 @media (max-width: 900px) {
-  .solar-anchor { position: relative; right: auto; top: auto; width: 100%; height: 300px; aspect-ratio: auto; margin-top: 10px; }
+  .solar-anchor { display: block; position: relative; width: 100%; height: 290px; margin-top: 10px; }
 }
 
 /* ---------- sections ---------- */
@@ -393,10 +394,12 @@ h3 { font-weight: 500; font-size: 19px; line-height: 1.25; margin: 0; letter-spa
 .lc-heat .months span { white-space: nowrap; }
 .lc-heat .cells { grid-template-rows: repeat(7, 11px); }
 .lc-heat i { width: 11px; height: 11px; border-radius: 3px; background: var(--line); }
-.lc-heat i[data-l="1"] { background: color-mix(in srgb, var(--gold) 30%, transparent); }
-.lc-heat i[data-l="2"] { background: color-mix(in srgb, var(--gold) 55%, transparent); }
-.lc-heat i[data-l="3"] { background: color-mix(in srgb, var(--gold) 80%, transparent); }
-.lc-heat i[data-l="4"] { background: var(--gold); box-shadow: 0 0 8px var(--gold-soft); }
+.lc-heat i[data-l="1"] { background: color-mix(in srgb, var(--add) 28%, transparent); }
+.lc-heat i[data-l="2"] { background: color-mix(in srgb, var(--add) 52%, transparent); }
+.lc-heat i[data-l="3"] { background: color-mix(in srgb, var(--add) 78%, transparent); }
+.lc-heat i[data-l="4"] { background: var(--add); box-shadow: 0 0 8px color-mix(in srgb, var(--add) 45%, transparent); }
+.card-heat { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.card-heat h4 { font: 500 10px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 0; }
 .heat-wrap.empty .lc-heat, .heat-wrap.empty .cap { display: none; }
 .heat-wrap.empty::after { content: "Activity loads with the live data."; display: block; padding: 40px 0; font-size: 12.5px; color: var(--muted); }
 .solved-in { margin-top: 26px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -773,12 +776,14 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
         <div class="two-num"><div><div class="lbl">Current</div><b id="cf-rating">891</b><small id="cf-rank">newbie</small></div><div><div class="lbl">Max</div><b id="cf-max">1,033</b><small id="cf-maxrank">newbie</small></div></div>
         <div class="chart" id="cf-chart"><svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Codeforces rating history"></svg><span class="hi"></span><span class="lo"></span></div>
         <div class="row2"><div><b id="cf-contests">36</b><span>rated contests</span></div><div><b id="cf-solved">288</b><span>problems solved</span></div></div>
+        <div class="heat-wrap card-heat"><h4>Submission activity</h4><div class="lc-heat" id="cf-heat" role="img" aria-label="Codeforces submissions by day"></div><p class="cap" id="cf-heat-cap"></p></div>
       </article>
       <article class="glass plat-card reveal" id="cc">
         <header class="plat"><span class="orb" style="--c:#d97aa6" aria-hidden="true"></span><div><h3>CodeChef</h3><a href="https://www.codechef.com/users/pure_frost_82" target="_blank" rel="noopener">@pure_frost_82 ↗</a></div><span class="sync" id="cc-sync">snapshot</span></header>
         <div class="two-num"><div><div class="lbl">Rating</div><b id="cc-rating">1,401</b><small id="cc-stars">★★</small></div><div><div class="lbl">Highest</div><b id="cc-high">1,423</b><small>2-Star division</small></div></div>
         <div class="chart" id="cc-chart"><svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="CodeChef rating history"></svg><span class="hi"></span><span class="lo"></span></div>
         <div class="row2"><div><b id="cc-contests">32</b><span>rated contests</span></div><div><b id="cc-solved">112</b><span>problems solved</span></div></div>
+        <div class="heat-wrap card-heat"><h4>Submission activity</h4><div class="lc-heat" id="cc-heat" role="img" aria-label="CodeChef submissions by day"></div><p class="cap" id="cc-heat-cap"></p></div>
       </article>
     </div>
   </div>

@@ -59,19 +59,24 @@
       `<p class="cap">bar = solved out of all LeetCode problems of that difficulty</p>`;
     $("lc-langs").innerHTML = l.langs.map(g => `<span>${String(g.name).replace(/[<>&]/g, "")} <b>${num(g.n)}</b></span>`).join("");
     chart("lc-chart", l.history.map(h => h.r));
-    // submission heatmap, last 30 weeks, one column per week
-    const heat = $("lc-heat"), cal = l.calendar || {};
-    if (!Object.keys(cal).length) { heat.parentElement.classList.add("empty"); return; }
-    heat.parentElement.classList.remove("empty");
-    const byDay = {}; for (const [t, n] of Object.entries(cal)) byDay[new Date(t * 1000).toISOString().slice(0, 10)] = n;
+    const byDay = {};
+    for (const [t, n] of Object.entries(l.calendar || {})) byDay[new Date(t * 1000).toISOString().slice(0, 10)] = n;
+    heatmap("lc", byDay);
+  }
+
+  // Submission heatmap: one column per week, as many weeks as fit (18 to 52).
+  function heatmap(id, byDay) {
+    const heat = $(id + "-heat"), wrap = heat.parentElement;
+    if (!Object.keys(byDay).length) { wrap.classList.add("empty"); return; }
+    wrap.classList.remove("empty");
     const end = new Date(); end.setUTCHours(0, 0, 0, 0);
-    const start = new Date(end); const weeks = clamp(Math.floor((heat.clientWidth || 420) / 14), 18, 52);
+    const start = new Date(end), weeks = clamp(Math.floor((heat.clientWidth || 420) / 14), 18, 52);
     start.setUTCDate(start.getUTCDate() - start.getUTCDay() - (weeks - 1) * 7);
     let cells = "", months = "", subs = 0, days = 0, col = 0, lastMonth = -1;
     for (const d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
       if (d.getUTCDay() === 0) {
         col++;
-        if (d.getUTCMonth() !== lastMonth) { lastMonth = d.getUTCMonth(); months += `<span style="grid-column:${col}">${d.toLocaleString("en-GB", { month: "short", timeZone: "UTC" })}</span>`; }
+        if (d.getUTCMonth() !== lastMonth && col < weeks - 1) { lastMonth = d.getUTCMonth(); months += `<span style="grid-column:${col}">${d.toLocaleString("en-GB", { month: "short", timeZone: "UTC" })}</span>`; }
       }
       const k = d.toISOString().slice(0, 10), n = byDay[k] || 0;
       subs += n; days += n ? 1 : 0;
@@ -80,7 +85,7 @@
     }
     heat.innerHTML = `<div class="months" style="grid-template-columns:repeat(${col},11px)">${months}</div><div class="cells" style="grid-template-columns:repeat(${col},11px)">${cells}</div>`;
     heat.scrollLeft = heat.scrollWidth;
-    $("lc-heat-cap").textContent = `${num(subs)} submissions · ${days} active days · last ${weeks} weeks`;
+    $(id + "-heat-cap").textContent = `${num(subs)} submissions · ${days} active days · last ${weeks} weeks`;
   }
 
   function codechef() {
@@ -88,6 +93,7 @@
     set("cc-rating", c.rating); set("cc-high", c.highest); set("cc-contests", c.contests); set("cc-solved", c.solved);
     $("cc-stars").textContent = "★".repeat(c.stars || 0) || "unrated";
     chart("cc-chart", c.history.map(h => h.r));
+    heatmap("cc", c.calendar || {});
   }
 
   function codeforces() {
@@ -95,10 +101,13 @@
     set("cf-rating", f.rating); set("cf-max", f.max); set("cf-contests", f.contests); set("cf-solved", f.solved);
     $("cf-rank").textContent = f.rank || "unrated"; $("cf-maxrank").textContent = f.maxRank || "";
     chart("cf-chart", f.history);
+    heatmap("cf", f.calendar || {});
   }
 
   function all() { leetcode(); codechef(); codeforces(); summary(); }
   all();
+  let resizeTimer, lastW = innerWidth;
+  addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(resizeTimer); resizeTimer = setTimeout(all, 200); });
   sync("lc-sync", "snapshot · " + SNAPSHOT_DATE); sync("cc-sync", "snapshot · " + SNAPSHOT_DATE); sync("cf-sync", "connecting…");
 
   fetch("/api/stats").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
@@ -117,7 +126,14 @@
         rating: u.rating, max: u.maxRating, rank: u.rank, maxRank: u.maxRank,
         contests: rating.result.length, history: rating.result.map(r => r.newRating),
         solved: new Set(st.result.filter(s => s.verdict === "OK").map(s => s.problem.contestId + s.problem.index)).size,
+        calendar: {},
       };
+      const cutoff = Date.now() / 1000 - 371 * 86400;
+      for (const sub of st.result) {
+        if (sub.creationTimeSeconds < cutoff) continue;
+        const k = new Date(sub.creationTimeSeconds * 1000).toISOString().slice(0, 10);
+        data.cf.calendar[k] = (data.cf.calendar[k] || 0) + 1;
+      }
       sync("cf-sync", "live · just now", true); all();
     })
     .catch(() => sync("cf-sync", "snapshot · " + SNAPSHOT_DATE));

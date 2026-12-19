@@ -60,6 +60,19 @@ async function codechef() {
   if (all) {
     try { history = JSON.parse(all[1]).map(x => ({ d: x.end_date.slice(0, 10), r: Number(x.rating), name: x.name })); } catch (e) { history = []; }
   }
+  // Daily submissions for the past year, as { "YYYY-MM-DD": count }.
+  const calendar = {};
+  const daily = html.match(/var userDailySubmissionsStats = (\[[\s\S]*?\]);/);
+  if (daily) {
+    const cutoff = new Date(Date.now() - 371 * 86400000).toISOString().slice(0, 10);
+    try {
+      for (const { date, value } of JSON.parse(daily[1])) {
+        const [y, m, d] = String(date).split("-");
+        const key = `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+        if (key >= cutoff) calendar[key] = (calendar[key] || 0) + Number(value || 0);
+      }
+    } catch (e) { /* keep what was read */ }
+  }
   const rating = num(/rating-number">\s*(\d+)/);
   if (rating == null) throw new Error("CodeChef rating not found");
   return {
@@ -70,6 +83,7 @@ async function codechef() {
     contests: num(/Contests Participated:\s*<b>(\d+)/) ?? history.length,
     solved: num(/Total Problems Solved:\s*(\d+)/),
     history,
+    calendar,
   };
 }
 
