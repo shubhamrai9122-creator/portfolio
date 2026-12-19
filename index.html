@@ -422,10 +422,10 @@ dialog.panel::backdrop { background: rgba(3,4,11,.6); backdrop-filter: blur(8px)
   <figure class="quote reveal"><blockquote>Talk is cheap. <span>Show me the code.</span></blockquote><figcaption>Linus Torvalds</figcaption></figure>
   <div class="wrap">
     <nav class="chapters" aria-label="Chapters">
-      <a href="#open-source"><div class="n">01</div><div class="t">Open source</div><div class="d"><span data-n="prs">35</span> merged PRs across <span data-n="orgs">19</span> organizations.</div></a>
-      <a href="#projects"><div class="n">02</div><div class="t">Selected work</div><div class="d">AI, RAG and full-stack projects, with demos.</div></a>
-      <a href="#achievements"><div class="n">03</div><div class="t">Contests</div><div class="d">ICPC Regionals, CodeChef 2-Star, 500+ problems.</div></a>
-      <a href="#contact"><div class="n">04</div><div class="t">Contact</div><div class="d">Email, GitHub, LinkedIn and coding profiles.</div></a>
+      <a href="#open-source"><div class="n">02</div><div class="t">Open source</div><div class="d"><span data-n="prs">35</span> merged PRs across <span data-n="orgs">19</span> organizations.</div></a>
+      <a href="#projects"><div class="n">03</div><div class="t">Selected work</div><div class="d">AI, RAG and full-stack projects, with demos.</div></a>
+      <a href="#achievements"><div class="n">04</div><div class="t">Contests</div><div class="d">ICPC Regionals, CodeChef 2-Star, 500+ problems.</div></a>
+      <a href="#contact"><div class="n">06</div><div class="t">Contact</div><div class="d">Email, GitHub, LinkedIn and coding profiles.</div></a>
     </nav>
   </div>
 </section>
@@ -602,7 +602,7 @@ const FEATURED = {
 const GH = "https://github.com/shubhamrai9122-creator/";
 const PROJECTS = [
   {
-    img: "dayleaf", kind: "ai web", title: "Dayleaf", featured: "Latest · AI + 3D",
+    img: "dayleaf", kind: "ai web", title: "Dayleaf", featured: "Assignment 8 · AI + 3D",
     tagline: "AI wellness journal for Indian home cooks, with 3D scenes.",
     points: [
       "Wellness journal inspired by SuperLiving's June 2026 Series A: weekly meal plan, food, water and habit tracking, and progress charts.",
@@ -612,6 +612,7 @@ const PROJECTS = [
     ],
     stack: ["React 19", "TypeScript", "three.js", "Gemini API", "MongoDB", "Vercel"],
     github: GH + "dayleaf", live: "https://dayleaf-alpha.vercel.app",
+    video: "https://www.youtube.com/watch?v=keMvUeEI19g",
   },
   {
     img: "viva", kind: "ai web", title: "AI Viva Agent", featured: "AI · Voice",
@@ -856,7 +857,7 @@ function openProject(i) {
   body.innerHTML = `<div class="panel-shot"><img src="img/projects/${p.img}.svg" alt="Illustration of ${esc(p.title)}" width="640" height="360"></div>
     <ul>${p.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
     <div class="stack">${p.stack.map(t => `<span>${esc(t)}</span>`).join("")}</div>
-    <div class="stack"><a class="pill" href="${p.github}" target="_blank" rel="noopener">Source ↗</a>${p.live ? `<a class="pill gold" href="${p.live}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}</div>`;
+    <div class="stack"><a class="pill" href="${p.github}" target="_blank" rel="noopener">Source ↗</a>${p.live ? `<a class="pill gold" href="${p.live}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}${p.video ? `<a class="pill" href="${p.video}" target="_blank" rel="noopener">▶ Demo video</a>` : ""}</div>`;
   show();
 }
 function show() { opener = document.activeElement; body.scrollTop = 0; panel.showModal(); }
